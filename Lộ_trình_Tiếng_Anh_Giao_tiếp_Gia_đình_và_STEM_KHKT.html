@@ -1,0 +1,3198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>Lộ trình học Tiếng Anh cho thầy Vũ Ngô — 6 Tháng Đồng Hành Cùng Bé Ngô Bảo An &amp; STEM THPT</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Sticker style tokens */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --tertiary: #0096cc;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', 'Noto Sans', sans-serif;
+      --font-body: 'DM Sans', 'Noto Sans', sans-serif;
+      --font-label: 'DM Sans', 'Noto Sans', sans-serif;
+      --font-ipa: 'Noto Sans', 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* 2. Warm family pink enhancements */
+      --rose-blush: #fde8f4;
+      --rose-soft: #fbd3ea;
+      --grape-soft: #efe7f8;
+      --sky-soft: #e3f5fc;
+      --plum-deep: #24121f;
+
+      /* 3. Shared semantic & scale tokens */
+      --positive: #15803d;
+      --positive-soft: #e6f6ec;
+      --warning: #b45309;
+      --warning-soft: #fef3e2;
+      --focus: #c2207f;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display em, .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      line-height: 1.16;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: var(--rose-blush);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-md);
+    }
+    .prose-lead {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.22rem);
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      margin: var(--space-md) 0;
+    }
+    .prose-body {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    /* Sticker Cards & Shadows */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .card-sky { box-shadow: var(--shadow-sky); }
+    .card-grape { box-shadow: var(--shadow-grape); }
+    .card-hero {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      padding: var(--space-xl);
+    }
+    .card-interactive { cursor: pointer; }
+    .card-interactive:hover {
+      transform: var(--lift);
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    /* Pills & Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--primary);
+      border-color: var(--outline-variant);
+    }
+    .btn-soft:hover {
+      background: var(--rose-blush);
+      border-color: var(--primary-container);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      white-space: nowrap;
+    }
+    .badge-grape {
+      background: var(--grape-soft);
+      color: var(--secondary);
+    }
+    .badge-sky {
+      background: var(--sky-soft);
+      color: var(--on-surface);
+    }
+    .badge-positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    /* Quick Jump Nav Bar (Static in flow) */
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+    }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .brand-dot {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-pink);
+      flex-shrink: 0;
+    }
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 700;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--primary-container);
+      transform: var(--pop-scale);
+    }
+
+    /* Hero 3D Split */
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .stat-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .stat-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .stat-val {
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 900;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+      margin-top: var(--space-xs);
+    }
+    .stat-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* 3D WebGL Stage */
+    .stage-3d-wrap {
+      position: relative;
+      background: var(--rose-blush);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-grape);
+    }
+    #hero-3d-canvas-box {
+      width: 100%;
+      height: 360px;
+      min-height: 340px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      cursor: grab;
+      background: var(--surface-container-low);
+      position: relative;
+    }
+    #hero-3d-canvas-box:active { cursor: grabbing; }
+    .stage-3d-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .stage-3d-caption {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-sm);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Section wrapper */
+    .narrative-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Roadmap 6 Months */
+    .roadmap-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .month-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .month-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      border: 2px solid transparent;
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .month-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .month-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .month-card:hover { transform: var(--lift); }
+    .month-card.active {
+      border-color: var(--primary);
+      background: var(--rose-blush);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .month-card-phase {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+    }
+    .month-card-title {
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      margin: var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      height: 290px;
+    }
+
+    /* Coaching Insights (3 principles) */
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* IPA 3D Lab */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .pill-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .pill-tab {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .pill-tab:hover { transform: var(--pop-scale); }
+    .pill-tab.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .ipa-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .ipa-matrix {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(108px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .ipa-tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 82px;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      border: 2px solid transparent;
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .ipa-tile:hover { transform: translateY(-3px) scale(1.03); }
+    .ipa-tile.selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .ipa-tile.mastered:not(.selected) {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+    }
+    .ipa-symbol {
+      font-family: var(--font-ipa);
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .ipa-sample {
+      font-size: var(--label-size);
+      opacity: 0.85;
+      margin-top: var(--space-xs);
+    }
+    .ipa-key-dot {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      width: 8px;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+    }
+
+    /* 3D Perspective Card for IPA & Flashcard */
+    .perspective-scene {
+      perspective: 1100px;
+    }
+    .card-3d-tilt {
+      transform-style: preserve-3d;
+      transition: transform var(--dur-long) var(--ease-bounce);
+    }
+    .flashcard-stage {
+      perspective: 1200px;
+      width: 100%;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      transform-style: preserve-3d;
+      transition: transform 0.55s var(--ease-bounce);
+      cursor: pointer;
+    }
+    .flashcard-inner.flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-pink-deep);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+      background: var(--rose-blush);
+      box-shadow: var(--shadow-grape);
+    }
+
+    /* Inputs & Selects */
+    .input-pill, .select-pill {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 500;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select-pill {
+      padding-right: var(--space-xl);
+    }
+    .input-pill:focus, .select-pill:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+
+    /* 200-Word Grid */
+    .vocab-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .vocab-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border: 2px solid transparent;
+      transition: transform var(--dur-short) var(--ease-bounce), border-color var(--dur-micro) var(--ease-out);
+    }
+    .vocab-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .vocab-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .vocab-card:hover { transform: var(--lift); }
+    .vocab-card.learned {
+      border-color: var(--positive);
+      background: var(--positive-soft);
+    }
+    .vocab-word {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .vocab-ipa {
+      font-family: var(--font-ipa);
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .vocab-meaning {
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .vocab-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    /* Progress Bar (Lollipop style) */
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .progress-fill-pink {
+      background: var(--primary);
+    }
+
+    /* 30 Family Dialogues */
+    .dialogue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .dialogue-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border: 2px solid transparent;
+    }
+    .dialogue-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .dialogue-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .dialogue-card.practiced {
+      border-color: var(--primary);
+      background: var(--rose-blush);
+    }
+    .bubble-dad {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .bubble-child {
+      background: var(--grape-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .phonetic-hint {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Sentence Builder */
+    .builder-panel {
+      background: var(--rose-blush);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-grape);
+    }
+    .builder-output {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      margin-top: var(--space-md);
+    }
+
+    /* STEM Engineering Cycle */
+    .stem-cycle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .stem-step {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-sky);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .stem-step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Daily 30-Min Tracker */
+    .tracker-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      cursor: pointer;
+      min-height: 54px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-row:hover { background: var(--rose-blush); }
+    .check-row input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Toast status inline */
+    .status-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Scroll reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-bounce);
+    }
+    .reveal-item.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Table clean styling */
+    .clean-table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-md);
+    }
+    table.clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    table.clean-table th {
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+    }
+    table.clean-table th:first-child { border-radius: var(--rounded-full) 0 0 var(--rounded-full); }
+    table.clean-table th:last-child { border-radius: 0 var(--rounded-full) var(--rounded-full) 0; }
+    table.clean-table td {
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: top;
+    }
+    table.clean-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .hero-layout,
+      .roadmap-split,
+      .ipa-workspace,
+      .vocab-layout,
+      .tracker-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .card-hero, .builder-panel {
+        padding: var(--space-lg);
+      }
+      #hero-3d-canvas-box {
+        height: 280px;
+        min-height: 260px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- Top Landmark Header -->
+    <header class="top-header" aria-label="Điều hướng lộ trình">
+      <div class="brand-mark">
+        <span class="brand-dot" aria-hidden="true">
+          <i data-lucide="heart-handshake"></i>
+        </span>
+        <div>
+          <div>Lộ trình Tiếng Anh — Thầy Vũ Ngô</div>
+          <div style="font-size: var(--label-size); font-weight: 500; color: var(--on-surface-variant);">
+            Đồng hành cùng bé Ngô Bảo An &amp; Định hướng STEM · Công nghệ THPT
+          </div>
+        </div>
+      </div>
+      <nav class="nav-pills" aria-label="Các chặng học tập">
+        <a class="nav-pill" href="#lo-trinh-6-thang">Lộ trình 6 tháng</a>
+        <a class="nav-pill" href="#giai-doan-1-ipa">44 Âm IPA</a>
+        <a class="nav-pill" href="#kho-200-tu">200 Từ vựng</a>
+        <a class="nav-pill" href="#30-mau-cau-gia-dinh">30 Mẫu câu Bảo An</a>
+        <a class="nav-pill" href="#cau-noi-stem">STEM &amp; KHKT</a>
+        <a class="nav-pill" href="#nhat-ky-30-phut">Nhật ký 30 phút</a>
+      </nav>
+    </header>
+
+    <!-- Section 1: Hero & Interactive 3D Pink Learning Constellation -->
+    <section class="card-hero" id="gioi-thieu">
+      <div class="hero-layout">
+        <div>
+          <span class="kicker">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            Kế hoạch 6 tháng cá nhân hóa · Độ tuổi 47
+          </span>
+          <h1 class="display">
+            Lộ trình học Tiếng Anh cho thầy <em>Vũ Ngô</em>
+          </h1>
+          <p class="prose-lead">
+            Thiết kế riêng cho giáo viên môn Công nghệ THPT (47 tuổi) khởi động lại tiếng Anh theo tư duy hệ thống kỹ thuật — lấy niềm vui giao tiếp mỗi ngày cùng <strong>bé Ngô Bảo An</strong> làm động lực, và từng bước làm chủ từ vựng <strong>STEM &amp; KHKT</strong> trên bục giảng.
+          </p>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md);">
+            <a class="btn btn-primary" href="#giai-doan-1-ipa">
+              <i data-lucide="volume-2" aria-hidden="true"></i>
+              Bắt đầu Giai đoạn 1 ngay
+            </a>
+            <a class="btn btn-soft" href="#30-mau-cau-gia-dinh">
+              <i data-lucide="message-circle-heart" aria-hidden="true"></i>
+              30 mẫu câu với Bảo An
+            </a>
+            <span class="status-banner" id="audio-status-pill" aria-live="polite">
+              <i data-lucide="speaker" aria-hidden="true"></i>
+              Sẵn sàng phát âm mẫu
+            </span>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-tile">
+              <div class="stat-label">Thời lượng</div>
+              <div class="stat-val">6 Tháng</div>
+              <div class="stat-sub">3 giai đoạn · 30 phút/ngày</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">Giai đoạn 1 (T1–T2)</div>
+              <div class="stat-val">200 Từ</div>
+              <div class="stat-sub">75 từ gia đình + 125 từ STEM</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">Giao tiếp mỗi ngày</div>
+              <div class="stat-val">30 Câu</div>
+              <div class="stat-sub">Hội thoại Ba &amp; bé Bảo An</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">Tiến độ đã lưu</div>
+              <div class="stat-val" id="hero-saved-pct">0%</div>
+              <div class="stat-sub" id="hero-saved-detail">0/200 từ · 0/30 câu</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D WebGL Interactive Scene -->
+        <div class="stage-3d-wrap">
+          <div id="hero-3d-canvas-box" role="img" aria-label="Mô hình 3D tương tác 6 tháng lộ trình học tiếng Anh"></div>
+          <div class="stage-3d-hud">
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);" id="stage-3d-month-btns"></div>
+            <button type="button" class="btn btn-soft btn-sm" id="btn-toggle-3d-spin" onclick="toggleHeroSpin()">
+              <i data-lucide="pause" aria-hidden="true"></i>
+              Tạm dừng xoay 3D
+            </button>
+          </div>
+          <div class="stage-3d-caption" id="stage-3d-caption" aria-live="polite">
+            <div style="font-size: var(--label-size); font-weight: 700; color: var(--primary); text-transform: uppercase;">
+              Khối 3D Tháng 1 — Giai đoạn 1: Kích hoạt nền tảng
+            </div>
+            <div style="font-weight: 700; margin-top: var(--space-xs);">
+              Chuẩn hóa 44 âm IPA, bật âm cuối rõ ràng và nói 15 câu buổi sáng – bàn ăn cùng bé Ngô Bảo An.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Toàn cảnh Lộ trình 6 Tháng & Biểu đồ Tăng trưởng -->
+    <section class="narrative-section reveal-item" id="lo-trinh-6-thang">
+      <div class="section-header">
+        <div>
+          <span class="kicker">
+            <i data-lucide="compass" aria-hidden="true"></i>
+            Bản đồ tổng thể 24 tuần
+          </span>
+          <h2 class="section-title">Lộ trình 6 tháng đi từ <em>bàn ăn gia đình</em> đến <em>lớp học STEM THPT</em></h2>
+          <p class="prose-body">
+            Ở tuổi 47, lợi thế lớn nhất của thầy Vũ Ngô là tư duy cấu trúc của một giáo viên Công nghệ: không học vẹt rời rạc mà học theo quy trình lặp lại có kiểm chứng. Nhấn vào từng tháng dưới đây để xem chi tiết mục tiêu tuần, từ vựng và hoạt động cùng bé Bảo An.
+          </p>
+        </div>
+      </div>
+
+      <div class="roadmap-split">
+        <div>
+          <div class="month-grid" id="roadmap-month-grid"></div>
+          <div class="card card-grape" id="roadmap-detail-panel" style="margin-top: var(--space-lg);" aria-live="polite"></div>
+        </div>
+
+        <div class="card card-sky">
+          <div class="stat-label">Biểu đồ tích lũy năng lực 6 tháng</div>
+          <h3 class="subhead" style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">
+            Từ 200 từ nền tảng lên 1.200+ từ giao tiếp &amp; KHKT
+          </h3>
+          <div class="chart-box">
+            <canvas id="roadmap-growth-chart"></canvas>
+          </div>
+          <p style="font-size: var(--label-size); color: var(--on-surface-variant); margin-top: var(--space-md); margin-bottom: 0;">
+            Chú thích: Cột hồng thể hiện vốn từ vựng tích lũy (200 từ ở cuối Tháng 2, đạt 1.200 từ ở Tháng 6). Đường tím thể hiện mức độ tự tin phản xạ hội thoại gia đình &amp; thuyết trình STEM (%).
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Nguyên tắc vàng cho Ba 47 tuổi & Bé Bảo An -->
+      <div class="insights-grid">
+        <article class="card">
+          <span class="badge">Nguyên tắc 01 · Tâm lý tuổi 47</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Không sợ nói sai trước mặt con</h3>
+          <p class="prose-body" style="margin-top: var(--space-sm); margin-bottom: 0;">
+            Nhiều phụ huynh biết từ vựng nhưng ngại ghép câu vì sợ con bắt chước lỗi sai. Với các câu ngắn 2–5 từ soạn sẵn và phần phiên âm âm cuối rõ ràng, thầy đọc chậm và rõ âm cuối là đủ để bé Bảo An nhận diện âm chuẩn. Tương tác trực tiếp giữa ba và con luôn hiệu quả hơn cho con xem màn hình thụ động.
+          </p>
+        </article>
+        <article class="card card-sky">
+          <span class="badge badge-sky">Nguyên tắc 02 · Sửa lỗi tự nhiên</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Tránh dịch từng chữ như "eat rice"</h3>
+          <p class="prose-body" style="margin-top: var(--space-sm); margin-bottom: 0;">
+            Trong tiếng Anh, bữa ăn đi với động từ <em>have</em> (<strong>have breakfast / have dinner</strong>) hoặc gọi chung là <strong>Time to eat!</strong> — không dịch từng chữ thành "eat rice". Khi bé Bảo An đáp bằng tiếng Việt ("Dạ con ra đây!"), thầy không cần dịch ngược lại mà chỉ vui vẻ lặp lại đáp án tiếng Anh: <em>"Coming!"</em>.
+          </p>
+        </article>
+        <article class="card card-grape">
+          <span class="badge badge-grape">Nguyên tắc 03 · Tư duy Kỹ thuật</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Học ngôn ngữ theo chu trình STEM</h3>
+          <p class="prose-body" style="margin-top: var(--space-sm); margin-bottom: 0;">
+            Thay vì ôm đồm ngữ pháp hàn lâm, thầy áp dụng chu trình thiết kế kỹ thuật 5 bước: <strong>Nghe mẫu → Bắt chước khẩu hình → Nói thử với Bảo An → Tự kiểm tra âm cuối → Cải tiến ngày hôm sau</strong>. Chỉ cần 30 phút chia 3 chặng ngắn mỗi ngày, sau 4 tuần cả nhà sẽ tạo được phản xạ tự nhiên.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 3: Giai đoạn 1 Focus — Phòng Luyện Phát Âm 44 Âm IPA -->
+    <section class="narrative-section reveal-item" id="giai-doan-1-ipa">
+      <div>
+        <span class="kicker">
+          <i data-lucide="mic" aria-hidden="true"></i>
+          Giai đoạn 1 · Tuần 1–4: Kích hoạt nền tảng phát âm
+        </span>
+        <h2 class="section-title">Phòng luyện <em>44 âm IPA</em> &amp; âm cuối dành cho thầy Vũ Ngô</h2>
+        <p class="prose-body">
+          Giống như đọc bản vẽ kỹ thuật trước khi gia công chi tiết, nắm bảng ký hiệu phiên âm quốc tế (IPA) giúp thầy nhìn bất kỳ từ vựng Công nghệ nào cũng tự đọc đúng mà không cần đoán mò. Chấm xanh dương đánh dấu <strong>12 âm "điểm nghẽn"</strong> người Việt dễ nhầm hoặc hay nuốt âm cuối.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="filter-bar" style="justify-content: space-between;">
+          <div class="control-group">
+            <span class="control-label">Nhóm âm IPA</span>
+            <div class="pill-tabs" id="ipa-filter-tabs" role="group" aria-label="Lọc nhóm âm IPA">
+              <button type="button" class="pill-tab active" data-ipa-cat="all" onclick="filterIpa('all')">Tất cả (44 âm)</button>
+              <button type="button" class="pill-tab" data-ipa-cat="key" onclick="filterIpa('key')">12 Âm điểm nghẽn</button>
+              <button type="button" class="pill-tab" data-ipa-cat="vowel" onclick="filterIpa('vowel')">Nguyên âm đơn (12)</button>
+              <button type="button" class="pill-tab" data-ipa-cat="diphthong" onclick="filterIpa('diphthong')">Nguyên âm đôi (8)</button>
+              <button type="button" class="pill-tab" data-ipa-cat="consonant" onclick="filterIpa('consonant')">Phụ âm (24)</button>
+            </div>
+          </div>
+          <div class="status-banner" id="ipa-progress-badge">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+            Đã luyện: 0 / 44 âm
+          </div>
+        </div>
+
+        <div class="ipa-workspace" style="margin-top: var(--space-lg);">
+          <div class="ipa-matrix" id="ipa-matrix-grid"></div>
+
+          <!-- 3D Perspective IPA Inspector Card -->
+          <div class="perspective-scene">
+            <div class="card card-grape card-3d-tilt" id="ipa-inspector-card" aria-live="polite">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+                <span class="badge badge-grape" id="ipa-detail-type">Phụ âm vô thanh</span>
+                <span class="badge" id="ipa-detail-key-tag">Điểm nghẽn cần chú ý</span>
+              </div>
+
+              <div style="display: flex; align-items: baseline; gap: var(--space-md); margin-top: var(--space-md);">
+                <div id="ipa-detail-symbol" style="font-family: var(--font-ipa); font-size: 3.5rem; font-weight: 800; color: var(--primary); line-height: 1;">/θ/</div>
+                <div>
+                  <div id="ipa-detail-example" style="font-size: 1.35rem; font-weight: 800; color: var(--on-surface);">think · thermometer</div>
+                  <div id="ipa-detail-ipa-word" style="font-family: var(--font-ipa); color: var(--on-surface-variant);">/θɪŋk/ · /θərˈmɒmɪtər/</div>
+                </div>
+              </div>
+
+              <div style="background: var(--surface-container); border-radius: var(--rounded); padding: var(--space-md); margin-top: var(--space-md);">
+                <div class="control-label">Kỹ thuật đặt khẩu hình</div>
+                <p id="ipa-detail-mouth" style="margin: var(--space-xs) 0 0 0; font-weight: 500;">
+                  Đưa nhẹ đầu lưỡi ra giữa hai hàm răng cửa, thổi luồng hơi nhẹ ra ngoài (cổ họng không rung). Không đọc thành "thờ" tiếng Việt.
+                </p>
+              </div>
+
+              <div style="background: var(--rose-blush); border-radius: var(--rounded); padding: var(--space-md); margin-top: var(--space-sm);">
+                <div class="control-label">Ứng dụng cùng Bảo An &amp; Lớp Công nghệ</div>
+                <p id="ipa-detail-context" style="margin: var(--space-xs) 0 0 0; font-weight: 600; color: var(--on-surface);">
+                  Gia đình: "Thank you, Bảo An!" · STEM: "Thermometer &amp; Three-dimensional (3D)"
+                </p>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg);">
+                <button type="button" class="btn btn-primary btn-sm" onclick="speakCurrentIpa(0.75)">
+                  <i data-lucide="volume-2" aria-hidden="true"></i>
+                  Nghe chậm (0.75x)
+                </button>
+                <button type="button" class="btn btn-soft btn-sm" onclick="speakCurrentIpa(1.0)">
+                  <i data-lucide="play" aria-hidden="true"></i>
+                  Nghe chuẩn
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-mark-ipa" onclick="toggleCurrentIpaMastered()">
+                  <i data-lucide="check" aria-hidden="true"></i>
+                  Đánh dấu đã luyện
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Kho 200 Từ Vựng Giai Đoạn 1 (Gia đình & STEM/KHKT) -->
+    <section class="narrative-section reveal-item" id="kho-200-tu">
+      <div class="section-header">
+        <div>
+          <span class="kicker">
+            <i data-lucide="layers" aria-hidden="true"></i>
+            Giai đoạn 1 · Mục tiêu 200 từ vựng cốt lõi
+          </span>
+          <h2 class="section-title">Kho <em>200 từ vựng</em>: 75 từ gia đình &amp; 125 từ STEM – Công nghệ THPT</h2>
+          <p class="prose-body">
+            Toàn bộ 200 từ vựng được tuyển chọn cho 8 tuần đầu tiên: 3 chủ đề đầu giúp thầy trò chuyện tự nhiên với bé Ngô Bảo An mỗi ngày; 5 chủ đề tiếp theo trang bị nền tảng Khoa học, Công nghệ, Kỹ thuật, Toán và Nghiên cứu KHKT cho giáo viên Công nghệ THPT.
+          </p>
+        </div>
+        <div class="card" style="min-width: 240px; padding: var(--space-md);">
+          <div class="stat-label">Tiến độ thuộc 200 từ</div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; margin: var(--space-xs) 0;">
+            <strong id="vocab-progress-count" style="font-size: 1.5rem; color: var(--primary); font-variant-numeric: tabular-nums;">0 / 200</strong>
+            <span id="vocab-progress-pct" style="font-weight: 700; color: var(--secondary);">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill progress-fill-pink" id="vocab-progress-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="card">
+        <div class="filter-bar">
+          <div class="control-group" style="flex: 1 1 240px;">
+            <label class="control-label" for="vocab-search-input">Tìm từ tiếng Anh hoặc nghĩa tiếng Việt</label>
+            <input type="text" id="vocab-search-input" class="input-pill" placeholder="Ví dụ: circuit, breakfast, prototype..." oninput="handleVocabFilterChange()">
+          </div>
+          <div class="control-group" style="flex: 1 1 240px;">
+            <label class="control-label" for="vocab-cat-select">Chủ đề từ vựng (8 nhóm × 25 từ)</label>
+            <select id="vocab-cat-select" class="select-pill" onchange="handleVocabFilterChange()">
+              <option value="all">Tất cả 200 từ vựng Giai đoạn 1</option>
+              <option value="family-morning">1. Gia đình &amp; Buổi sáng cùng Bảo An (25 từ)</option>
+              <option value="family-meal">2. Bữa ăn, Bếp &amp; Chăm sóc con (25 từ)</option>
+              <option value="family-play">3. Đồ chơi, Cảm xúc &amp; Nếp sống (25 từ)</option>
+              <option value="stem-science">4. Khoa học tự nhiên - Science (25 từ)</option>
+              <option value="stem-tech">5. Công nghệ &amp; Số hóa - Technology (25 từ)</option>
+              <option value="stem-eng">6. Kỹ thuật &amp; Công nghệ THPT - Engineering (25 từ)</option>
+              <option value="stem-math">7. Toán học &amp; Đo lường - Math (25 từ)</option>
+              <option value="stem-khkt">8. Nghiên cứu KHKT &amp; Dự án STEM (25 từ)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="vocab-status-select">Trạng thái học</label>
+            <select id="vocab-status-select" class="select-pill" onchange="handleVocabFilterChange()">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="unlearned">Chưa thuộc</option>
+              <option value="learned">Đã thuộc</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 3D Flashcard + Paginated Grid -->
+      <div class="vocab-layout">
+        <!-- Left: 3D Flip Flashcard -->
+        <div>
+          <div class="flashcard-stage">
+            <div class="flashcard-inner" id="vocab-flashcard" role="button" tabindex="0" aria-label="Thẻ học từ vựng 3D, nhấn để lật mặt" onclick="flipFlashcard()" onkeydown="handleFlashcardKey(event)">
+              <div class="flashcard-face">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+                  <span class="badge" id="fc-cat-badge">Gia đình · Buổi sáng</span>
+                  <span style="font-size: var(--label-size); font-weight: 700; color: var(--on-surface-variant);" id="fc-index-label">Thẻ 1 / 200</span>
+                </div>
+                <div style="text-align: center; padding: var(--space-md) 0;">
+                  <div style="font-size: var(--label-size); font-weight: 700; text-transform: uppercase; color: var(--secondary);">Nhấn thẻ để lật xem nghĩa</div>
+                  <div id="fc-word" style="font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem); font-weight: 900; color: var(--on-surface); margin: var(--space-xs) 0;">wake up</div>
+                  <div id="fc-ipa" style="font-family: var(--font-ipa); font-size: 1.2rem; color: var(--primary); font-weight: 700;">/weɪk ʌp/</div>
+                </div>
+                <div style="display: flex; justify-content: center; gap: var(--space-sm);">
+                  <button type="button" class="btn btn-primary btn-sm" onclick="event.stopPropagation(); speakFlashcardWord(0.8)">
+                    <i data-lucide="volume-2" aria-hidden="true"></i>
+                    Đọc chậm
+                  </button>
+                  <button type="button" class="btn btn-soft btn-sm" onclick="event.stopPropagation(); speakFlashcardWord(1.0)">
+                    <i data-lucide="play" aria-hidden="true"></i>
+                    Đọc chuẩn
+                  </button>
+                </div>
+              </div>
+
+              <div class="flashcard-face flashcard-back">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span class="badge badge-grape">Nghĩa &amp; Ngữ cảnh</span>
+                  <span style="font-size: var(--label-size); font-weight: 700; color: var(--primary);">Nhấn để lật lại</span>
+                </div>
+                <div>
+                  <div id="fc-meaning" style="font-size: 1.6rem; font-weight: 900; color: var(--on-surface);">Thức dậy</div>
+                  <div style="background: var(--surface-container-low); border-radius: var(--rounded); padding: var(--space-md); margin-top: var(--space-md);">
+                    <div class="control-label">Ví dụ giao tiếp</div>
+                    <div id="fc-example-en" style="font-weight: 700; color: var(--primary); margin-top: var(--space-xs);">"Wake up, Bảo An! Time for school."</div>
+                    <div id="fc-example-vi" style="font-size: var(--label-size); color: var(--on-surface-variant); margin-top: var(--space-xs);">"Dậy đi con yêu! Đến giờ đi học rồi."</div>
+                  </div>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+                  <button type="button" class="btn btn-soft btn-sm" onclick="event.stopPropagation(); speakFlashcardExample()">
+                    <i data-lucide="volume-2" aria-hidden="true"></i>
+                    Nghe cả câu
+                  </button>
+                  <button type="button" class="btn btn-primary btn-sm" id="fc-mark-btn" onclick="event.stopPropagation(); toggleFlashcardLearned()">
+                    <i data-lucide="check" aria-hidden="true"></i>
+                    Đã thuộc từ này
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-top: var(--space-md);">
+            <button type="button" class="btn btn-soft btn-sm" onclick="stepFlashcard(-1)">
+              <i data-lucide="arrow-left" aria-hidden="true"></i>
+              Từ trước
+            </button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="randomFlashcard()">
+              <i data-lucide="shuffle" aria-hidden="true"></i>
+              Ngẫu nhiên
+            </button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="stepFlashcard(1)">
+              Từ tiếp theo
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Paginated Word Cards -->
+        <div>
+          <div class="vocab-grid" id="vocab-grid"></div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-top: var(--space-lg);">
+            <span id="vocab-page-info" style="font-size: var(--label-size); font-weight: 700; color: var(--on-surface-variant);"></span>
+            <div style="display: flex; gap: var(--space-sm);">
+              <button type="button" class="btn btn-soft btn-sm" id="btn-vocab-prev" onclick="changeVocabPage(-1)">Trang trước</button>
+              <button type="button" class="btn btn-soft btn-sm" id="btn-vocab-next" onclick="changeVocabPage(1)">Trang sau</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: 30 Mẫu Câu Giao Tiếp Gia Đình Hàng Ngày Với Bé Ngô Bảo An -->
+    <section class="narrative-section reveal-item" id="30-mau-cau-gia-dinh">
+      <div class="section-header">
+        <div>
+          <span class="kicker">
+            <i data-lucide="heart" aria-hidden="true"></i>
+            Giai đoạn 1 · 30 mẫu câu gia đình thực chiến
+          </span>
+          <h2 class="section-title"><em>30 mẫu câu</em> tiếng Anh hàng ngày cùng bé Ngô Bảo An</h2>
+          <p class="prose-body">
+            Mỗi mẫu câu đều có <strong>lời Ba nói</strong>, <strong>mẹo đọc tiếng Việt</strong> (chữ trong ngoặc là âm cuối đọc thật nhẹ để thầy không bị nuốt âm) và <strong>câu đáp ngắn của bé Bảo An</strong>. Trẻ dưới 10 tuổi bắt chước ngữ điệu rất nhanh khi nghe ba lặp lại đều đặn vào cùng một khung giờ mỗi ngày.
+          </p>
+        </div>
+        <div class="status-banner" id="dialogue-progress-badge">
+          <i data-lucide="sparkles" aria-hidden="true"></i>
+          Đã thực hành: 0 / 30 mẫu câu
+        </div>
+      </div>
+
+      <!-- Situation Filter Pills -->
+      <div class="pill-tabs" id="dialogue-filter-tabs" role="group" aria-label="Lọc tình huống giao tiếp trong ngày">
+        <button type="button" class="pill-tab active" data-dlg-cat="all" onclick="filterDialogues('all')">Tất cả (30 câu)</button>
+        <button type="button" class="pill-tab" data-dlg-cat="morning" onclick="filterDialogues('morning')">1. Gọi Bảo An dậy (5)</button>
+        <button type="button" class="pill-tab" data-dlg-cat="meal" onclick="filterDialogues('meal')">2. Ở bàn ăn (5)</button>
+        <button type="button" class="pill-tab" data-dlg-cat="school" onclick="filterDialogues('school')">3. Đưa đón đi học (5)</button>
+        <button type="button" class="pill-tab" data-dlg-cat="play" onclick="filterDialogues('play')">4. Giờ chơi &amp; Dọn đồ (5)</button>
+        <button type="button" class="pill-tab" data-dlg-cat="study" onclick="filterDialogues('study')">5. Học bài &amp; Gợi mở STEM (5)</button>
+        <button type="button" class="pill-tab" data-dlg-cat="bedtime" onclick="filterDialogues('bedtime')">6. Khen ngợi &amp; Chúc ngủ ngon (5)</button>
+      </div>
+
+      <div class="dialogue-grid" id="dialogue-grid"></div>
+
+      <!-- Interactive 10-Frame Sentence Slot Builder -->
+      <div class="builder-panel">
+        <span class="badge">Công cụ ghép câu 10 khung × 1 từ</span>
+        <h3 class="subhead" style="margin-top: var(--space-sm);">Thầy Vũ Ngô chưa cần nhớ hết 30 câu — chỉ cần thay 1 từ cuối</h3>
+        <p class="prose-body" style="margin-top: var(--space-xs);">
+          Giữ nguyên phần khung đầu, chọn một từ vựng gia đình hoặc dụng cụ STEM để tạo ngay câu giao tiếp tự nhiên cho bé Bảo An hoặc học sinh trong giờ thực hành Công nghệ.
+        </p>
+
+        <div class="filter-bar" style="margin-top: var(--space-md);">
+          <div class="control-group" style="flex: 1 1 260px;">
+            <label class="control-label" for="builder-stem-select">Chọn 1 trong 10 khung câu cố định</label>
+            <select id="builder-stem-select" class="select-pill" onchange="updateSentenceBuilder()">
+              <option value="0">Let's ___. (Mình cùng … nào)</option>
+              <option value="1">Time to ___. (Tới giờ … rồi)</option>
+              <option value="2">Where is your ___? (… của con đâu?)</option>
+              <option value="3">Do you want ___? (Con có muốn … không?)</option>
+              <option value="4">Put on your ___. (Con mặc / đeo … vào)</option>
+              <option value="5">Can you find the ___? (Con tìm giúp ba … được không?)</option>
+              <option value="6">I like your ___. (Ba rất thích … của con)</option>
+              <option value="7">Give me the ___, please. (Đưa ba … nhé)</option>
+              <option value="8">Is it ___? (Nó có … không con?)</option>
+              <option value="9">Wash your ___. (Con rửa … đi)</option>
+            </select>
+          </div>
+          <div class="control-group" style="flex: 1 1 220px;">
+            <label class="control-label" for="builder-slot-select">Chọn từ điền vào chỗ trống</label>
+            <select id="builder-slot-select" class="select-pill" onchange="updateSentenceBuilder()"></select>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="speakBuiltSentence()">
+            <i data-lucide="volume-2" aria-hidden="true"></i>
+            Nghe câu vừa ghép
+          </button>
+        </div>
+
+        <div class="builder-output" id="builder-output" aria-live="polite">
+          <div id="builder-en" style="font-size: 1.5rem; font-weight: 900; color: var(--primary);">Let's build a prototype.</div>
+          <div id="builder-vi" style="font-weight: 600; color: var(--on-surface-variant); margin-top: var(--space-xs);">Mình cùng lắp ráp một mẫu thử nào.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Cầu nối STEM & KHKT Cho Giáo Viên Công Nghệ THPT (47 Tuổi) -->
+    <section class="narrative-section reveal-item" id="cau-noi-stem">
+      <div>
+        <span class="kicker">
+          <i data-lucide="cpu" aria-hidden="true"></i>
+          Định hướng chuyên môn · Giáo viên Công nghệ THPT &amp; KHKT
+        </span>
+        <h2 class="section-title">Cầu nối <em>STEM &amp; KHKT</em>: Từ trò chơi cùng Bảo An đến bài giảng THPT</h2>
+        <p class="prose-body">
+          Giáo dục STEM tích hợp Khoa học, Công nghệ, Kỹ thuật và Toán học thông qua giải quyết vấn đề thực tiễn. Thầy Vũ Ngô có thể dùng chung một chu trình Thiết kế Kỹ thuật 5 bước bằng tiếng Anh cho cả hai môi trường: chơi lắp cầu ống hút cuối tuần với bé Ngô Bảo An và hướng dẫn học sinh THPT làm đề tài Khoa học Kỹ thuật (KHKT).
+        </p>
+      </div>
+
+      <!-- 5-Step Engineering Design Cycle -->
+      <div class="stem-cycle-grid">
+        <div class="stem-step">
+          <span class="stem-step-num">1</span>
+          <h3 class="subhead">Ask — Đặt vấn đề</h3>
+          <div style="font-weight: 700; color: var(--primary);">"What problem are we solving?"</div>
+          <p class="prose-body" style="font-size: var(--label-size); margin: 0;">
+            Với Bảo An: Làm cầu 20 ống hút đỡ ô tô đồ chơi. Với THPT: Xác định yêu cầu kỹ thuật đề tài KHKT.
+          </p>
+          <button type="button" class="btn btn-soft btn-sm" onclick="speakText('Ask. What problem are we solving? Define the constraints.', 0.9)">
+            <i data-lucide="volume-2" aria-hidden="true"></i>
+            Nghe mẫu
+          </button>
+        </div>
+
+        <div class="stem-step">
+          <span class="stem-step-num">2</span>
+          <h3 class="subhead">Imagine — Ý tưởng</h3>
+          <div style="font-weight: 700; color: var(--primary);">"Let's brainstorm solutions."</div>
+          <p class="prose-body" style="font-size: var(--label-size); margin: 0;">
+            Cùng con nêu ý tưởng không phán xét; hướng dẫn học sinh đối chiếu các giải pháp cảm biến &amp; cơ khí.
+          </p>
+          <button type="button" class="btn btn-soft btn-sm" onclick="speakText('Imagine. Let us brainstorm solutions without judging.', 0.9)">
+            <i data-lucide="volume-2" aria-hidden="true"></i>
+            Nghe mẫu
+          </button>
+        </div>
+
+        <div class="stem-step">
+          <span class="stem-step-num">3</span>
+          <h3 class="subhead">Plan — Lập bản vẽ</h3>
+          <div style="font-weight: 700; color: var(--primary);">"Sketch the blueprint first."</div>
+          <p class="prose-body" style="font-size: var(--label-size); margin: 0;">
+            Bảo An vẽ phác họa bằng bút chì; học sinh Công nghệ THPT thiết kế CAD, liệt kê vật liệu &amp; thông số.
+          </p>
+          <button type="button" class="btn btn-soft btn-sm" onclick="speakText('Plan. Sketch the blueprint and list the materials.', 0.9)">
+            <i data-lucide="volume-2" aria-hidden="true"></i>
+            Nghe mẫu
+          </button>
+        </div>
+
+        <div class="stem-step">
+          <span class="stem-step-num">4</span>
+          <h3 class="subhead">Create — Chế tạo</h3>
+          <div style="font-weight: 700; color: var(--primary);">"Build a working prototype."</div>
+          <p class="prose-body" style="font-size: var(--label-size); margin: 0;">
+            Lắp ráp nhanh phiên bản đầu tiên (v1). Lưu ý sư phạm STEM: không chấm điểm thất bại ở lần thử đầu!
+          </p>
+          <button type="button" class="btn btn-soft btn-sm" onclick="speakText('Create. Build a working prototype and test it.', 0.9)">
+            <i data-lucide="volume-2" aria-hidden="true"></i>
+            Nghe mẫu
+          </button>
+        </div>
+
+        <div class="stem-step">
+          <span class="stem-step-num">5</span>
+          <h3 class="subhead">Improve — Cải tiến</h3>
+          <div style="font-weight: 700; color: var(--primary);">"How can we make v2 better?"</div>
+          <p class="prose-body" style="font-size: var(--label-size); margin: 0;">
+            Đo đạc sai số, phân tích điểm gãy/lỗi mạch, hiệu chỉnh (calibrate) và trình bày báo cáo KHKT.
+          </p>
+          <button type="button" class="btn btn-soft btn-sm" onclick="speakText('Improve. What would make version two better?', 0.9)">
+            <i data-lucide="volume-2" aria-hidden="true"></i>
+            Nghe mẫu
+          </button>
+        </div>
+      </div>
+
+      <!-- Bilingual Table for Công nghệ THPT & KHKT -->
+      <div class="clean-table-wrap">
+        <h3 class="subhead" style="margin-bottom: var(--space-md);">Bảng thuật ngữ &amp; câu lệnh song ngữ dành cho môn Công nghệ THPT</h3>
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th>Phân môn / Hoạt động</th>
+              <th>Thuật ngữ STEM cốt lõi</th>
+              <th>Câu giao tiếp lớp học &amp; KHKT</th>
+              <th>Nghe</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Công nghệ Cơ khí &amp; CAD</strong></td>
+              <td>blueprint, tolerance, gear ratio, prototype</td>
+              <td><em>"Check the tolerance before cutting the material."</em> (Kiểm tra dung sai trước khi cắt vật liệu.)</td>
+              <td>
+                <button type="button" class="btn btn-soft btn-sm" onclick="speakText('Check the tolerance before cutting the material.', 0.9)">Nghe</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Điện – Điện tử &amp; Vi điều khiển</strong></td>
+              <td>circuit, voltage, sensor, microcontroller</td>
+              <td><em>"Measure the voltage across this resistor."</em> (Đo hiệu điện thế hai đầu điện trở này.)</td>
+              <td>
+                <button type="button" class="btn btn-soft btn-sm" onclick="speakText('Measure the voltage across this resistor.', 0.9)">Nghe</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Hướng dẫn dự án KHKT</strong></td>
+              <td>hypothesis, variable, evidence, iterate</td>
+              <td><em>"Use evidence from the test to improve your design."</em> (Dùng dữ liệu thực nghiệm để cải tiến thiết kế.)</td>
+              <td>
+                <button type="button" class="btn btn-soft btn-sm" onclick="speakText('Use evidence from the test to improve your design.', 0.9)">Nghe</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Kỹ năng 4C của STEM</strong></td>
+              <td>collaboration, communication, critical thinking, creativity</td>
+              <td><em>"Explain your reasoning to your teammates clearly."</em> (Hãy giải thích lập luận của em cho cả nhóm thật rõ.)</td>
+              <td>
+                <button type="button" class="btn btn-soft btn-sm" onclick="speakText('Explain your reasoning to your teammates clearly.', 0.9)">Nghe</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 7: Nhật ký 30 Phút/Ngày & Bảng tự chấm 4 Tuần (Persistent State) -->
+    <section class="narrative-section reveal-item" id="nhat-ky-30-phut">
+      <div class="section-header">
+        <div>
+          <span class="kicker">
+            <i data-lucide="calendar-check" aria-hidden="true"></i>
+            Thực hành bền bỉ · Lưu tự động tiến độ
+          </span>
+          <h2 class="section-title">Nhật ký <em>30 phút mỗi ngày</em> &amp; Bảng tự chấm 4 tuần cùng Bảo An</h2>
+          <p class="prose-body">
+            Chỉ cần 30 phút chia làm 3 nhịp khớp với sinh hoạt của thầy Vũ Ngô. Mọi ô tích, số âm IPA đã luyện, từ vựng đã thuộc và mẫu câu đã nói cùng bé Bảo An được lưu lại cho những lần mở lại trang.
+          </p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+          <button type="button" class="btn btn-primary btn-sm" onclick="exportProgressReport()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            Tải báo cáo tiến độ (.txt)
+          </button>
+          <button type="button" class="btn btn-soft btn-sm" id="btn-reset-progress" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            Đặt lại tiến độ
+          </button>
+        </div>
+      </div>
+
+      <div class="tracker-grid">
+        <!-- Daily 30-Min Checklist -->
+        <div class="card">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <h3 class="subhead">Nhịp 30 phút hôm nay</h3>
+            <span class="badge" id="daily-streak-badge">Chuỗi ngày: 0 ngày</span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+            <label class="check-row">
+              <input type="checkbox" id="chk-morning-ipa" onchange="toggleDailyTask('morningIpa', this.checked)">
+              <div>
+                <strong>10 phút Sáng:</strong> Khởi động 3 âm IPA + gọi bé Ngô Bảo An dậy bằng <em>"Wake up, sweetie!"</em> và trò chuyện bữa sáng.
+              </div>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="chk-evening-family" onchange="toggleDailyTask('eveningFamily', this.checked)">
+              <div>
+                <strong>10 phút Chiều/Tối:</strong> Đón con hỏi <em>"How was school today?"</em>, cùng chơi/dọn đồ chơi và chúc ngủ ngon <em>"Sweet dreams!"</em>.
+              </div>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="chk-night-stem" onchange="toggleDailyTask('nightStem', this.checked)">
+              <div>
+                <strong>10 phút Tối muộn:</strong> Ôn 5 thẻ từ vựng Công nghệ – STEM bằng thẻ 3D và đọc to 1 câu lệnh lớp học KHKT.
+              </div>
+            </label>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-top: var(--space-lg);">
+            <button type="button" class="btn btn-secondary" onclick="completeDayStreak()">
+              <i data-lucide="award" aria-hidden="true"></i>
+              Ghi nhận hoàn thành hôm nay (+1 ngày)
+            </button>
+            <span id="tracker-feedback-msg" style="font-size: var(--label-size); font-weight: 700; color: var(--positive);" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <!-- 4-Week Self Assessment Milestones -->
+        <div class="card card-grape">
+          <h3 class="subhead" style="margin-bottom: var(--space-xs);">Bảng tự chấm 4 tuần đầu cho bé Bảo An</h3>
+          <p class="prose-body" style="font-size: var(--label-size); margin-bottom: var(--space-md);">
+            Mỗi tuần thầy chỉ quan sát một mốc phản xạ tự nhiên của con, không kiểm tra ép buộc kiểu "con nhớ chưa?".
+          </p>
+          <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+            <label class="check-row">
+              <input type="checkbox" id="chk-w1" onchange="toggleWeekMilestone('w1', this.checked)">
+              <div>
+                <strong>Tuần 1:</strong> Nghe <em>"Breakfast is ready!"</em> là bé Bảo An tự ra bàn ăn (chưa cần nói).
+              </div>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="chk-w2" onchange="toggleWeekMilestone('w2', this.checked)">
+              <div>
+                <strong>Tuần 2:</strong> Bé đáp <em>"Yes!"</em> hoặc <em>"No!"</em> khi ba hỏi <em>"Are you hungry?"</em>.
+              </div>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="chk-w3" onchange="toggleWeekMilestone('w3', this.checked)">
+              <div>
+                <strong>Tuần 3:</strong> Bé đáp câu ngắn như <em>"Bread, please!"</em> khi được hỏi <em>"What do you want to eat?"</em>.
+              </div>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="chk-w4" onchange="toggleWeekMilestone('w4', this.checked)">
+              <div>
+                <strong>Tuần 4:</strong> Bé tự nói <em>"Time to eat!"</em> hoặc <em>"Wake up!"</em> để gọi ba mẹ không cần nhắc.
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer & Grounding Sources -->
+    <footer class="card" style="box-shadow: var(--shadow-grape);">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); align-items: center;">
+        <div>
+          <div style="font-weight: 800; color: var(--on-surface);">Lộ trình học Tiếng Anh cho thầy Vũ Ngô · Phiên bản Gia đình &amp; STEM THPT</div>
+          <p style="font-size: var(--label-size); color: var(--on-surface-variant); margin: var(--space-xs) 0 0 0; max-width: 78ch;">
+            Nội dung được tổng hợp và biên soạn có chọn lọc từ các tài liệu tham khảo: mẫu câu giao tiếp gia đình hàng ngày cùng con (Monkey Việt Nam, FLYER, FreeTalk English — bao gồm phương pháp 10 khung thay một từ, bảng tự chấm 4 tuần và nghiên cứu tương tác trực tiếp của Patricia Kuhl) kết hợp khung giáo dục STEM và quy trình thiết kế kỹ thuật 5 bước (EMStudio — What Is STEM Education?).
+          </p>
+        </div>
+        <a class="btn btn-soft btn-sm" href="#gioi-thieu">
+          <i data-lucide="arrow-up" aria-hidden="true"></i>
+          Về đầu trang
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =========================================================================
+       1. DATA DEFINITIONS (Backtick literals throughout to avoid quote errors)
+       ========================================================================= */
+
+    const ROADMAP_MONTHS = [
+      {
+        month: 1,
+        phase: `Giai đoạn 1 · Kích hoạt nền tảng`,
+        title: `Tháng 1: 44 âm IPA & 15 câu gia đình`,
+        vocabTarget: 100,
+        fluencyPct: 25,
+        summary: `Phá bỏ tâm lý ngại nói ở tuổi 47. Chuẩn hóa 12 âm điểm nghẽn IPA, chú ý âm cuối (/t/, /d/, /s/, /z/) và dùng 15 mẫu câu buổi sáng – bàn ăn mỗi ngày với bé Ngô Bảo An.`,
+        weeklyPlan: [
+          `Tuần 1: 12 nguyên âm đơn + 5 câu gọi Bảo An dậy & ăn sáng (tránh lỗi "eat rice").`,
+          `Tuần 2: 8 nguyên âm đôi + mở rộng 50 từ vựng Gia đình & Bữa ăn.`,
+          `Tuần 3: 12 phụ âm đầu tiên + bật âm cuối /t/, /d/, /k/ + 5 câu giờ chơi.`,
+          `Tuần 4: 12 phụ âm còn lại (đặc biệt /θ/, /ð/, /ʃ/) + tổng kết 100 từ đầu tiên.`
+        ],
+        familyBridge: `Bảo An bắt đầu nghe "Breakfast is ready!" và đáp "Yes!" / "Coming!".`,
+        stemBridge: `Làm quen thuật ngữ đo lường, đồ dùng cơ bản (measure, ruler, scale, energy).`
+      },
+      {
+        month: 2,
+        phase: `Giai đoạn 1 · Hoàn thiện nền tảng`,
+        title: `Tháng 2: Đạt mốc 200 từ & 30 mẫu câu`,
+        vocabTarget: 200,
+        fluencyPct: 42,
+        summary: `Hoàn tất trọn bộ 200 từ vựng (75 từ gia đình + 125 từ STEM/KHKT nền tảng) và toàn bộ 30 mẫu câu giao tiếp 6 thời điểm trong ngày cùng bé Bảo An.`,
+        weeklyPlan: [
+          `Tuần 5: 25 từ Khoa học (Science) + 5 mẫu câu đưa đón Bảo An đi học.`,
+          `Tuần 6: 25 từ Công nghệ (Technology) + 5 mẫu câu học bài & khen ngợi con.`,
+          `Tuần 7: 25 từ Kỹ thuật (Engineering) + ghép câu với 10 khung thay một từ.`,
+          `Tuần 8: 25 từ Toán + 25 từ KHKT; diễn tập hội thoại buổi sáng 3 phút cùng con.`
+        ],
+        familyBridge: `Bé Bảo An tự tin đáp câu ngắn "Bread, please!" và tự nói "Time to eat!".`,
+        stemBridge: `Đọc đúng 125 thuật ngữ cốt lõi về cơ khí, điện tử, phần mềm và KHKT.`
+      },
+      {
+        month: 3,
+        phase: `Giai đoạn 2 · Phản xạ gia đình & lớp học`,
+        title: `Tháng 3: Hội thoại mở & Trò chơi STEM tại nhà`,
+        vocabTarget: 450,
+        fluencyPct: 58,
+        summary: `Chuyển từ câu mệnh lệnh ngắn sang câu hỏi mở ("Why...?", "How...?") với Bảo An khi cùng chơi trò lắp cầu ống hút, lọc nước mini vào cuối tuần.`,
+        weeklyPlan: [
+          `Tuần 9–10: Mở rộng 150 từ về trường học, bạn bè, sở thích của con.`,
+          `Tuần 11–12: Thực hành 5 bước STEM (Ask → Imagine → Plan → Create → Improve) bằng tiếng Anh.`
+        ],
+        familyBridge: `Hai ba con chơi "5 phút bữa sáng tiếng Anh" đổi vai Bảo An làm người hỏi.`,
+        stemBridge: `Áp dụng câu lệnh tiếng Anh ngắn trong tiết thực hành Công nghệ THPT.`
+      },
+      {
+        month: 4,
+        phase: `Giai đoạn 2 · Phản xạ gia đình & lớp học`,
+        title: `Tháng 4: Đọc hiểu tài liệu Công nghệ THPT`,
+        vocabTarget: 700,
+        fluencyPct: 72,
+        summary: `Tập trung đọc tài liệu kỹ thuật, datasheet linh kiện điện tử, hướng dẫn phần mềm mô phỏng mạch và quy trình an toàn xưởng cơ khí bằng tiếng Anh.`,
+        weeklyPlan: [
+          `Tuần 13–14: 150 từ chuyên sâu Điện – Điện tử, Vi điều khiển & Tự động hóa.`,
+          `Tuần 15–16: Tóm tắt 1 trang hướng dẫn thiết kế kỹ thuật sang song ngữ Việt – Anh.`
+        ],
+        familyBridge: `Kể chuyện trước giờ ngủ 5 phút với Bảo An ("Do you want a story?").`,
+        stemBridge: `Xây dựng bộ slide bài giảng Công nghệ có thuật ngữ song ngữ chuẩn quốc tế.`
+      },
+      {
+        month: 5,
+        phase: `Giai đoạn 3 · Làm chủ STEM & KHKT`,
+        title: `Tháng 5: Hướng dẫn dự án KHKT học sinh THPT`,
+        vocabTarget: 950,
+        fluencyPct: 86,
+        summary: `Luyện cấu trúc đặt giả thuyết (hypothesis), phân tích biến số (variable), trình bày poster KHKT và phản biện câu hỏi khoa học.`,
+        weeklyPlan: [
+          `Tuần 17–18: 150 từ về Phương pháp nghiên cứu khoa học & Phân tích dữ liệu.`,
+          `Tuần 19–20: Tập thuyết trình tóm tắt dự án KHKT dài 3 phút bằng tiếng Anh.`
+        ],
+        familyBridge: `Bảo An cùng ba thực hiện nhật ký quan sát thời tiết/cây trồng bằng tiếng Anh.`,
+        stemBridge: `Sẵn sàng đọc tài liệu tham khảo tiếng Anh mới nhất cho đội tuyển KHKT.`
+      },
+      {
+        month: 6,
+        phase: `Giai đoạn 3 · Làm chủ STEM & KHKT`,
+        title: `Tháng 6: Tổng kết 1.200+ từ & Phản xạ tự nhiên`,
+        vocabTarget: 1200,
+        fluencyPct: 95,
+        summary: `Củng cố thói quen song ngữ tự nhiên trong gia đình và tự tin giảng dạy, cố vấn các dự án STEM/Robotics tích hợp tiếng Anh ở trường THPT.`,
+        weeklyPlan: [
+          `Tuần 21–22: Ôn tập hệ thống 1.200 từ qua các chủ đề thực tế.`,
+          `Tuần 23–24: Hoàn thành 1 tiết dạy minh họa tích hợp STEM song ngữ & buổi nói chuyện gia đình.`
+        ],
+        familyBridge: `Tiếng Anh trở thành nếp sinh hoạt ấm áp hàng ngày của hai ba con.`,
+        stemBridge: `Làm chủ từ vựng Công nghệ THPT & KHKT, tự tin hội nhập chuyên môn.`
+      }
+    ];
+
+    /* 44 IPA Sounds (12 vowels + 8 diphthongs + 24 consonants) */
+    const IPA_DATA = [
+      // 12 Monophthongs
+      { id: `i_long`, symbol: `/iː/`, group: `vowel`, typeLabel: `Nguyên âm dài`, isKey: true, sample: `eat · read`, wordIpa: `/iːt/ · /riːd/`, mouth: `Khóe miệng kéo ngang như đang mỉm cười, giữ hơi kéo dài vừa phải.`, context: `Gia đình: "Time to eat!" · STEM: "heat, speed, green energy"` },
+      { id: `i_short`, symbol: `/ɪ/`, group: `vowel`, typeLabel: `Nguyên âm ngắn`, isKey: true, sample: `milk · circuit`, wordIpa: `/mɪlk/ · /ˈsɜːrkɪt/`, mouth: `Môi thả lỏng hoàn toàn, phát âm ngắn dứt khoát (khác với /iː/ kéo dài).`, context: `Gia đình: "Can you find the milk?" · STEM: "digital, switch, friction"` },
+      { id: `u_short`, symbol: `/ʊ/`, group: `vowel`, typeLabel: `Nguyên âm ngắn`, isKey: false, sample: `book · put`, wordIpa: `/bʊk/ · /pʊt/`, mouth: `Môi hơi tròn và thả lỏng, âm phát gọn từ cuống lưỡi.`, context: `Gia đình: "Open your book. Put on your shoes."` },
+      { id: `u_long`, symbol: `/uː/`, group: `vowel`, typeLabel: `Nguyên âm dài`, isKey: false, sample: `school · tool`, wordIpa: `/skuːl/ · /tuːl/`, mouth: `Môi chu tròn nhỏ như đang huýt sáo, giữ âm kéo dài.`, context: `Gia đình: "How was school today?" · STEM: "tool, blueprint"` },
+      { id: `e_short`, symbol: `/e/`, group: `vowel`, typeLabel: `Nguyên âm ngắn`, isKey: false, sample: `bed · pencil`, wordIpa: `/bed/ · /ˈpensl/`, mouth: `Miệng mở vừa tự nhiên, đọc ngắn gần giống chữ "e" tiếng Việt.`, context: `Gia đình: "Time for bed now." · STEM: "sensor, test, measure"` },
+      { id: `schwa`, symbol: `/ə/`, group: `vowel`, typeLabel: `Âm ơ nhẹ (Schwa)`, isKey: true, sample: `breakfast · robot`, wordIpa: `/ˈbrekfəst/ · /ˈrəʊbɒt/`, mouth: `Âm phổ biến nhất tiếng Anh! Miệng hoàn toàn thả lỏng, phát âm cực nhẹ và lướt.`, context: `Gia đình: "Breakfast is ready!" · STEM: "camera, data, method"` },
+      { id: `er_long`, symbol: `/ɜː/`, group: `vowel`, typeLabel: `Nguyên âm dài`, isKey: true, sample: `work · hurt`, wordIpa: `/wɜːrk/ · /hɜːrt/`, mouth: `Môi hơi chu nhẹ, đầu lưỡi cong nhẹ lên (không chạm vòm miệng) khi đọc giọng Mỹ.`, context: `Gia đình: "Where does it hurt?" · STEM: "circuit, research, thermal"` },
+      { id: `o_long`, symbol: `/ɔː/`, group: `vowel`, typeLabel: `Nguyên âm dài`, isKey: false, sample: `water · more`, wordIpa: `/ˈwɔːtər/ · /mɔːr/`, mouth: `Môi tròn mở rộng vừa, hạ nhẹ cằm và giữ âm vang.`, context: `Gia đình: "Do you want more?" · STEM: "force, software, board"` },
+      { id: `ae`, symbol: `/æ/`, group: `vowel`, typeLabel: `Nguyên âm mở (bẹt)`, isKey: true, sample: `bag · happy`, wordIpa: `/bæɡ/ · /ˈhæpi/`, mouth: `Mở rộng miệng theo cả chiều ngang và chiều dọc (giữa "a" và "e"), hạ hàm dưới.`, context: `Gia đình: "Take your bag." · STEM: "math, battery, gravity"` },
+      { id: `uh`, symbol: `/ʌ/`, group: `vowel`, typeLabel: `Nguyên âm ngắn`, isKey: false, sample: `hungry · rub`, wordIpa: `/ˈhʌŋɡri/ · /rʌb/`, mouth: `Miệng mở tự nhiên, phát âm ngắn dứt khoát giữa "ă" và "ơ".`, context: `Gia đình: "Are you hungry? Rub, rub, rub!" · STEM: "current, pulley"` },
+      { id: `a_long`, symbol: `/ɑː/`, group: `vowel`, typeLabel: `Nguyên âm dài`, isKey: false, sample: `smart · start`, wordIpa: `/smɑːrt/ · /stɑːrt/`, mouth: `Hạ hàm sâu, mở rộng khoang miệng, âm phát trầm từ phía sau lưỡi.`, context: `Gia đình: "Go to the supermarket." · STEM: "smart device, hardware"` },
+      { id: `o_short`, symbol: `/ɒ/`, group: `vowel`, typeLabel: `Nguyên âm ngắn`, isKey: false, sample: `hot · model`, wordIpa: `/hɒt/ · /ˈmɒdl/`, mouth: `Môi hơi tròn, đọc gọn và ngắn.`, context: `Gia đình: "Is it hot?" · STEM: "model, robot, solid, logic"` },
+
+      // 8 Diphthongs
+      { id: `ei`, symbol: `/eɪ/`, group: `diphthong`, typeLabel: `Nguyên âm đôi`, isKey: false, sample: `wake · play`, wordIpa: `/weɪk/ · /pleɪ/`, mouth: `Bắt đầu từ /e/ rồi trượt nhanh lên /ɪ/, không đọc bẹt thành "ây".`, context: `Gia đình: "Wake up, sweetie! Let's play!" · STEM: "scale, calibrate"` },
+      { id: `ai`, symbol: `/aɪ/`, group: `diphthong`, typeLabel: `Nguyên âm đôi`, isKey: false, sample: `time · light`, wordIpa: `/taɪm/ · /laɪt/`, mouth: `Mở miệng ở /a/ rồi khép dần về /ɪ/.`, context: `Gia đình: "Time to eat! Sweetie, close your eyes." · STEM: "design, science"` },
+      { id: `oi`, symbol: `/ɔɪ/`, group: `diphthong`, typeLabel: `Nguyên âm đôi`, isKey: false, sample: `toy · enjoy`, wordIpa: `/tɔɪ/ · /ɪnˈdʒɔɪ/`, mouth: `Chu môi tròn ở /ɔ/ rồi kéo nhẹ về /ɪ/.`, context: `Gia đình: "Put your toys away, please."` },
+      { id: `ou`, symbol: `/əʊ/`, group: `diphthong`, typeLabel: `Nguyên âm đôi`, isKey: false, sample: `home · slowly`, wordIpa: `/həʊm/ · /ˈsləʊli/`, mouth: `Bắt đầu thả lỏng /ə/ rồi thu môi tròn nhỏ về /ʊ/ (không đọc cứng thành "ô").`, context: `Gia đình: "Eat slowly. You're home!" · STEM: "code, motor, solar"` },
+      { id: `au`, symbol: `/aʊ/`, group: `diphthong`, typeLabel: `Nguyên âm đôi`, isKey: false, sample: `proud · down`, wordIpa: `/praʊd/ · /daʊn/`, mouth: `Mở miệng /a/ rồi thu môi tròn nhỏ sang /ʊ/.`, context: `Gia đình: "I'm so proud of you! Slow down." · STEM: "sound, power"` },
+      { id: `ia`, symbol: `/ɪə/`, group: `diphthong`, typeLabel: `Nguyên âm đôi`, isKey: false, sample: `gear · clear`, wordIpa: `/ɡɪər/ · /klɪər/`, mouth: `Bắt đầu từ /ɪ/ ngắn rồi thả lỏng về /ə/.`, context: `STEM: "gear ratio, engineer, material"` },
+      { id: `ea`, symbol: `/eə/`, group: `diphthong`, typeLabel: `Nguyên âm đôi`, isKey: false, sample: `careful · share`, wordIpa: `/ˈkeəfl/ · /ʃeər/`, mouth: `Từ /e/ kéo nhẹ về /ə/.`, context: `Gia đình: "Be careful! Sharing is caring!" · STEM: "software, hardware"` },
+      { id: `ua`, symbol: `/ʊə/`, group: `diphthong`, typeLabel: `Nguyên âm đôi`, isKey: false, sample: `sure · pure`, wordIpa: `/ʃʊər/ · /pjʊər/`, mouth: `Từ /ʊ/ tròn môi thả nhẹ về /ə/.`, context: `Gia đình: "Sure, let's do it!" · STEM: "pure water, ensure"` },
+
+      // 24 Consonants
+      { id: `p`, symbol: `/p/`, group: `consonant`, typeLabel: `Phụ âm bật hơi (Vô thanh)`, isKey: false, sample: `put · up`, wordIpa: `/pʊt/ · /ʌp/`, mouth: `Mím hai môi rồi bật mạnh luồng hơi ra ngoài, cổ họng không rung.`, context: `Gia đình: "Hurry up, please!" · STEM: "prototype, pulley"` },
+      { id: `b`, symbol: `/b/`, group: `consonant`, typeLabel: `Phụ âm hữu thanh`, isKey: false, sample: `bag · bulb`, wordIpa: `/bæɡ/ · /bʌlb/`, mouth: `Khẩu hình giống /p/ nhưng làm rung dây thanh quản ở cổ họng.`, context: `Gia đình: "Take your bag." · STEM: "build, balance, battery"` },
+      { id: `t`, symbol: `/t/`, group: `consonant`, typeLabel: `Phụ âm bật hơi & Âm cuối`, isKey: true, sample: `eat · test`, wordIpa: `/iːt/ · /test/`, mouth: `Đặt đầu lưỡi chạm lợi trên rồi bật hơi nhẹ. Cực kỳ quan trọng ở cuối từ (eat, light, circuit).`, context: `Gia đình: "Time to eat!" · STEM: "test, prototype, robot"` },
+      { id: `d`, symbol: `/d/`, group: `consonant`, typeLabel: `Phụ âm hữu thanh & Âm cuối`, isKey: false, sample: `proud · bed`, wordIpa: `/praʊd/ · /bed/`, mouth: `Đặt đầu lưỡi chạm lợi trên giống /t/, cổ họng rung nhẹ.`, context: `Gia đình: "I'm so proud of you." · STEM: "data, digital, design"` },
+      { id: `k`, symbol: `/k/`, group: `consonant`, typeLabel: `Phụ âm vô thanh`, isKey: false, sample: `wake · book`, wordIpa: `/weɪk/ · /bʊk/`, mouth: `Nâng cuống lưỡi chạm vòm mềm rồi bật hơi nhẹ (cần bật rõ khi đứng cuối như wake, milk).`, context: `Gia đình: "Wake up! Open your book." · STEM: "sketch, calculate"` },
+      { id: `g`, symbol: `/ɡ/`, group: `consonant`, typeLabel: `Phụ âm hữu thanh`, isKey: false, sample: `go · gear`, wordIpa: `/ɡəʊ/ · /ɡɪər/`, mouth: `Vị trí giống /k/ nhưng làm rung dây thanh quản.`, context: `Gia đình: "Time to go to school." · STEM: "gear, graph, gravity"` },
+      { id: `f`, symbol: `/f/`, group: `consonant`, typeLabel: `Phụ âm xát vô thanh`, isKey: false, sample: `fun · find`, wordIpa: `/fʌn/ · /faɪnd/`, mouth: `Răng trên chạm nhẹ môi dưới, thổi hơi ra êm.`, context: `Gia đình: "It was fun! Can you find the milk?" · STEM: "force, friction"` },
+      { id: `v`, symbol: `/v/`, group: `consonant`, typeLabel: `Phụ âm xát hữu thanh`, isKey: false, sample: `have · voltage`, wordIpa: `/hæv/ · /ˈvəʊltɪdʒ/`, mouth: `Răng trên chạm nhẹ môi dưới giống /f/, nhưng rung cổ họng rõ.`, context: `Gia đình: "Let's have breakfast." · STEM: "voltage, variable, volume"` },
+      { id: `th_unvoiced`, symbol: `/θ/`, group: `consonant`, typeLabel: `Phụ âm vô thanh (Răng-Lưỡi)`, isKey: true, sample: `thank · think`, wordIpa: `/θæŋk/ · /θɪŋk/`, mouth: `Đưa nhẹ đầu lưỡi ra giữa hai hàm răng cửa, thổi hơi nhẹ (không rung cổ họng). Tuyệt đối không đọc thành "thờ".`, context: `Gia đình: "Say thank you!" · STEM: "thermometer, method"` },
+      { id: `th_voiced`, symbol: `/ð/`, group: `consonant`, typeLabel: `Phụ âm hữu thanh (Răng-Lưỡi)`, isKey: true, sample: `this · weather`, wordIpa: `/ðɪs/ · /ˈweðər/`, mouth: `Đặt đầu lưỡi giữa hai hàm răng giống /θ/, nhưng rung dây thanh quản ở cổ họng.`, context: `Gia đình: "This one! Let's open the curtains." · STEM: "weather, gather"` },
+      { id: `s`, symbol: `/s/`, group: `consonant`, typeLabel: `Phụ âm xát & Âm cuối`, isKey: true, sample: `sweet · sensor`, wordIpa: `/swiːt/ · /ˈsensər/`, mouth: `Hai hàm răng khép hờ, đầu lưỡi gần lợi trên, xì hơi nhẹ như tiếng gió.`, context: `Gia đình: "Sweet dreams! Wash your hands." · STEM: "science, sensor, software"` },
+      { id: `z`, symbol: `/z/`, group: `consonant`, typeLabel: `Phụ âm xát hữu thanh`, isKey: true, sample: `toys · eyes`, wordIpa: `/tɔɪz/ · /aɪz/`, mouth: `Giống âm /s/ nhưng giữ cổ họng rung vo ve như tiếng ong. Rất hay gặp ở danh từ số nhiều (toys, hands).`, context: `Gia đình: "Close your eyes! Put your toys away."` },
+      { id: `sh`, symbol: `/ʃ/`, group: `consonant`, typeLabel: `Phụ âm chu môi vô thanh`, isKey: true, sample: `wash · shoes`, wordIpa: `/wɒʃ/ · /ʃuːz/`, mouth: `Chu tròn hai môi về phía trước, thổi luồng hơi mạnh êm (giống tiếng ra hiệu im lặng "suỵt").`, context: `Gia đình: "Wash your hands. Put on your shoes." · STEM: "solution, machine"` },
+      { id: `zh`, symbol: `/ʒ/`, group: `consonant`, typeLabel: `Phụ âm chu môi hữu thanh`, isKey: false, sample: `measure · vision`, wordIpa: `/ˈmeʒər/ · /ˈvɪʒn/`, mouth: `Chu tròn môi giống /ʃ/, kèm rung dây thanh quản.`, context: `STEM: "measure, precision, decision"` },
+      { id: `ch`, symbol: `/tʃ/`, group: `consonant`, typeLabel: `Phụ âm tắc-xát vô thanh`, isKey: true, sample: `choose · switch`, wordIpa: `/tʃuːz/ · /swɪtʃ/`, mouth: `Chu môi bật dứt khoát âm "chờ" kèm hơi mạnh.`, context: `Gia đình: "Choose one, please." · STEM: "switch, microchip, research"` },
+      { id: `j`, symbol: `/dʒ/`, group: `consonant`, typeLabel: `Phụ âm tắc-xát hữu thanh`, isKey: true, sample: `job · engineer`, wordIpa: `/dʒɒb/ · /ˌendʒɪˈnɪər/`, mouth: `Chu môi giống /tʃ/ nhưng rung cổ họng mạnh.`, context: `Gia đình: "Good job!" · STEM: "engineer, energy, project, digital"` },
+      { id: `m`, symbol: `/m/`, group: `consonant`, typeLabel: `Âm mũi`, isKey: false, sample: `mom · time`, wordIpa: `/mɒm/ · /taɪm/`, mouth: `Khép nhẹ hai môi, đẩy âm vang qua mũi (chú ý ngậm môi đóng âm khi /m/ đứng cuối như time, home).`, context: `Gia đình: "Time for bed, Mom." · STEM: "model, math, system"` },
+      { id: `n`, symbol: `/n/`, group: `consonant`, typeLabel: `Âm mũi`, isKey: false, sample: `napkin · clean`, wordIpa: `/ˈnæpkɪn/ · /kliːn/`, mouth: `Đầu lưỡi chạm lợi trên, đẩy âm qua mũi.`, context: `Gia đình: "Clean-up time! Well done!" · STEM: "network, innovation"` },
+      { id: `ng`, symbol: `/ŋ/`, group: `consonant`, typeLabel: `Âm mũi sau`, isKey: false, sample: `morning · spring`, wordIpa: `/ˈmɔːrnɪŋ/ · /sprɪŋ/`, mouth: `Cuống lưỡi nâng lên chạm vòm mềm, âm đi qua mũi (giống "ng" cuối từ trong tiếng Việt).`, context: `Gia đình: "Morning, sunshine!" · STEM: "engineering, coding"` },
+      { id: `h`, symbol: `/h/`, group: `consonant`, typeLabel: `Âm hơi`, isKey: false, sample: `home · help`, wordIpa: `/həʊm/ · /help/`, mouth: `Thở ra luồng hơi nhẹ từ cổ họng trước khi vào nguyên âm.`, context: `Gia đình: "Wash your hands. You're home!" · STEM: "hardware, hypothesis"` },
+      { id: `l`, symbol: `/l/`, group: `consonant`, typeLabel: `Âm bên (Đầu/Cuối)`, isKey: false, sample: `school · slowly`, wordIpa: `/skuːl/ · /ˈsləʊli/`, mouth: `Chạm đầu lưỡi lên lợi sau răng cửa trên. Khi ở cuối từ (school, small), giữ đầu lưỡi chạm lợi.`, context: `Gia đình: "Eat slowly! Go to school." · STEM: "lever, liquid, level"` },
+      { id: `r`, symbol: `/r/`, group: `consonant`, typeLabel: `Âm uốn lưỡi`, isKey: false, sample: `ready · read`, wordIpa: `/ˈredi/ · /riːd/`, mouth: `Cuộn nhẹ đầu lưỡi vào trong (không chạm vòm miệng) và hơi chu môi.`, context: `Gia đình: "Breakfast is ready! Read it again." · STEM: "robot, resistor, ratio"` },
+      { id: `w`, symbol: `/w/`, group: `consonant`, typeLabel: `Bán nguyên âm môi`, isKey: false, sample: `water · wake`, wordIpa: `/ˈwɔːtər/ · /weɪk/`, mouth: `Chu tròn môi nhỏ rồi mở nhanh ra nguyên âm sau (không đọc thành "gờ" như "goát").`, context: `Gia đình: "Wake up! Drink some water." · STEM: "weight, width, software"` },
+      { id: `j_y`, symbol: `/j/`, group: `consonant`, typeLabel: `Bán nguyên âm vòm`, isKey: false, sample: `yes · yellow`, wordIpa: `/jes/ · /ˈjeləʊ/`, mouth: `Nâng thân lưỡi lên gần vòm cứng và lướt nhanh (giống âm "dờ/i" nhẹ).`, context: `Gia đình: "Yes, please! You too!"` }
+    ];
+
+    /* 200 Curated Vocabulary Words (8 Categories x 25 Words = 200 Words) */
+    const VOCAB_CATEGORIES = {
+      'family-morning': `Gia đình · Buổi sáng`,
+      'family-meal': `Gia đình · Bữa ăn`,
+      'family-play': `Gia đình · Đồ chơi & Cảm xúc`,
+      'stem-science': `STEM · Khoa học (S)`,
+      'stem-tech': `STEM · Công nghệ (T)`,
+      'stem-eng': `STEM · Kỹ thuật THPT (E)`,
+      'stem-math': `STEM · Toán & Đo lường (M)`,
+      'stem-khkt': `STEM · Dự án KHKT`
+    };
+
+    const VOCAB_200 = [
+      // 1. Gia đình & Buổi sáng (25)
+      { id: `v001`, cat: `family-morning`, word: `wake up`, ipa: `/weɪk ʌp/`, vi: `thức dậy`, exEn: `Wake up, Bảo An!`, exVi: `Dậy đi con yêu!` },
+      { id: `v002`, cat: `family-morning`, word: `get up`, ipa: `/ɡet ʌp/`, vi: `ra khỏi giường`, exEn: `It's time to get up.`, exVi: `Đến giờ dậy rồi.` },
+      { id: `v003`, cat: `family-morning`, word: `morning`, ipa: `/ˈmɔːrnɪŋ/`, vi: `buổi sáng`, exEn: `Good morning, sunshine!`, exVi: `Chào buổi sáng, mặt trời nhỏ!` },
+      { id: `v004`, cat: `family-morning`, word: `sunshine`, ipa: `/ˈsʌnʃaɪn/`, vi: `ánh nắng / bé yêu`, exEn: `Morning, sunshine!`, exVi: `Chào buổi sáng con yêu!` },
+      { id: `v005`, cat: `family-morning`, word: `curtain`, ipa: `/ˈkɜːrtn/`, vi: `rèm cửa`, exEn: `Let's open the curtains.`, exVi: `Mình mở rèm cửa ra nhé.` },
+      { id: `v006`, cat: `family-morning`, word: `sleepy`, ipa: `/ˈsliːpi/`, vi: `buồn ngủ`, exEn: `Are you still sleepy?`, exVi: `Con vẫn buồn ngủ à?` },
+      { id: `v007`, cat: `family-morning`, word: `stretch`, ipa: `/stretʃ/`, vi: `vươn vai`, exEn: `Let's stretch your arms!`, exVi: `Mình vươn vai nào con!` },
+      { id: `v008`, cat: `family-morning`, word: `wash`, ipa: `/wɒʃ/`, vi: `rửa`, exEn: `Wash your face, please.`, exVi: `Con rửa mặt đi nhé.` },
+      { id: `v009`, cat: `family-morning`, word: `face`, ipa: `/feɪs/`, vi: `khuôn mặt`, exEn: `Have you washed your face yet?`, exVi: `Con đã rửa mặt chưa?` },
+      { id: `v010`, cat: `family-morning`, word: `brush`, ipa: `/brʌʃ/`, vi: `chải / đánh (răng)`, exEn: `Brush your teeth right now.`, exVi: `Con đi đánh răng ngay nhé.` },
+      { id: `v011`, cat: `family-morning`, word: `teeth`, ipa: `/tiːθ/`, vi: `răng (số nhiều)`, exEn: `Have you brushed your teeth?`, exVi: `Con đã đánh răng chưa?` },
+      { id: `v012`, cat: `family-morning`, word: `comb`, ipa: `/kəʊm/`, vi: `chải (tóc)`, exEn: `Let me comb your hair.`, exVi: `Để ba chải tóc cho con.` },
+      { id: `v013`, cat: `family-morning`, word: `hair`, ipa: `/heər/`, vi: `mái tóc`, exEn: `Let's tie your hair up.`, exVi: `Mình buộc tóc lên nhé.` },
+      { id: `v014`, cat: `family-morning`, word: `clothes`, ipa: `/kləʊðz/`, vi: `quần áo`, exEn: `Put on your clothes.`, exVi: `Mặc quần áo vào con.` },
+      { id: `v015`, cat: `family-morning`, word: `uniform`, ipa: `/ˈjuːnɪfɔːrm/`, vi: `đồng phục`, exEn: `Wear your school uniform.`, exVi: `Con mặc đồng phục đi học nhé.` },
+      { id: `v016`, cat: `family-morning`, word: `shoes`, ipa: `/ʃuːz/`, vi: `đôi giày`, exEn: `Put on your shoes.`, exVi: `Đi giày vào nào con.` },
+      { id: `v017`, cat: `family-morning`, word: `socks`, ipa: `/sɒks/`, vi: `đôi tất`, exEn: `Where are your socks?`, exVi: `Tất của con đâu rồi?` },
+      { id: `v018`, cat: `family-morning`, word: `hat`, ipa: `/hæt/`, vi: `cái mũ`, exEn: `Wear your hat, please!`, exVi: `Đội mũ vào đi con!` },
+      { id: `v019`, cat: `family-morning`, word: `backpack`, ipa: `/ˈbækpæk/`, vi: `ba lô / cặp sách`, exEn: `Go get your backpack!`, exVi: `Con đi lấy ba lô đi!` },
+      { id: `v020`, cat: `family-morning`, word: `hurry`, ipa: `/ˈhɜːri/`, vi: `nhanh lên`, exEn: `Hurry up, please!`, exVi: `Nhanh lên một chút con nhé!` },
+      { id: `v021`, cat: `family-morning`, word: `ready`, ipa: `/ˈredi/`, vi: `sẵn sàng`, exEn: `Are you ready for school?`, exVi: `Con sẵn sàng đi học chưa?` },
+      { id: `v022`, cat: `family-morning`, word: `smile`, ipa: `/smaɪl/`, vi: `mỉm cười`, exEn: `Give Dad a big smile!`, exVi: `Cười tươi với ba một cái nào!` },
+      { id: `v023`, cat: `family-morning`, word: `hug`, ipa: `/hʌɡ/`, vi: `ôm`, exEn: `Give me a morning hug!`, exVi: `Ôm ba buổi sáng một cái nào!` },
+      { id: `v024`, cat: `family-morning`, word: `kiss`, ipa: `/kɪs/`, vi: `hôn`, exEn: `A kiss before school!`, exVi: `Hôn má trước khi đi học nào!` },
+      { id: `v025`, cat: `family-morning`, word: `goodbye`, ipa: `/ˌɡʊdˈbaɪ/`, vi: `tạm biệt`, exEn: `Goodbye, have a great day!`, exVi: `Tạm biệt con, chúc ngày mới vui vẻ!` },
+
+      // 2. Bữa ăn & Chăm sóc con (25)
+      { id: `v026`, cat: `family-meal`, word: `breakfast`, ipa: `/ˈbrekfəst/`, vi: `bữa sáng`, exEn: `Breakfast is ready!`, exVi: `Bữa sáng xong rồi!` },
+      { id: `v027`, cat: `family-meal`, word: `lunch`, ipa: `/lʌntʃ/`, vi: `bữa trưa`, exEn: `What do you want for lunch?`, exVi: `Con muốn ăn trưa món gì?` },
+      { id: `v028`, cat: `family-meal`, word: `dinner`, ipa: `/ˈdɪnər/`, vi: `bữa tối`, exEn: `It's time to have dinner.`, exVi: `Đến giờ ăn tối rồi con.` },
+      { id: `v029`, cat: `family-meal`, word: `meal`, ipa: `/miːl/`, vi: `bữa ăn`, exEn: `Enjoy your meal, Bảo An!`, exVi: `Chúc con ăn ngon miệng!` },
+      { id: `v030`, cat: `family-meal`, word: `hungry`, ipa: `/ˈhʌŋɡri/`, vi: `đói bụng`, exEn: `Are you hungry?`, exVi: `Con có đói không?` },
+      { id: `v031`, cat: `family-meal`, word: `thirsty`, ipa: `/ˈθɜːrsti/`, vi: `khát nước`, exEn: `Are you thirsty?`, exVi: `Con có khát không?` },
+      { id: `v032`, cat: `family-meal`, word: `water`, ipa: `/ˈwɔːtər/`, vi: `nước lọc`, exEn: `Would you like a cup of water?`, exVi: `Con có muốn một cốc nước không?` },
+      { id: `v033`, cat: `family-meal`, word: `milk`, ipa: `/mɪlk/`, vi: `sữa`, exEn: `Can you find the milk?`, exVi: `Con tìm giúp ba hộp sữa được không?` },
+      { id: `v034`, cat: `family-meal`, word: `noodles`, ipa: `/ˈnuːdlz/`, vi: `mì / phở`, exEn: `Noodles, please!`, exVi: `Cho con ăn mì ạ!` },
+      { id: `v035`, cat: `family-meal`, word: `bread`, ipa: `/bred/`, vi: `bánh mì`, exEn: `Do you want some bread?`, exVi: `Con có muốn ăn bánh mì không?` },
+      { id: `v036`, cat: `family-meal`, word: `egg`, ipa: `/eɡ/`, vi: `quả trứng`, exEn: `Eggs for breakfast!`, exVi: `Bữa sáng có trứng nhé!` },
+      { id: `v037`, cat: `family-meal`, word: `rice`, ipa: `/raɪs/`, vi: `cơm / gạo`, exEn: `Do you want more rice?`, exVi: `Con có muốn thêm cơm không?` },
+      { id: `v038`, cat: `family-meal`, word: `spoon`, ipa: `/spuːn/`, vi: `cái thìa`, exEn: `Give me the spoon, please.`, exVi: `Đưa ba cái thìa nhé.` },
+      { id: `v039`, cat: `family-meal`, word: `fork`, ipa: `/fɔːrk/`, vi: `cái dĩa`, exEn: `Use a spoon or a fork?`, exVi: `Con dùng thìa hay dĩa?` },
+      { id: `v040`, cat: `family-meal`, word: `chopsticks`, ipa: `/ˈtʃɒpstɪks/`, vi: `đôi đũa`, exEn: `Can you use chopsticks?`, exVi: `Con biết dùng đũa chưa?` },
+      { id: `v041`, cat: `family-meal`, word: `bowl`, ipa: `/bəʊl/`, vi: `cái bát`, exEn: `Put the bowl on the table.`, exVi: `Đặt bát lên bàn nhé.` },
+      { id: `v042`, cat: `family-meal`, word: `cup`, ipa: `/kʌp/`, vi: `cái cốc`, exEn: `Where is your cup?`, exVi: `Cốc của con đâu rồi?` },
+      { id: `v043`, cat: `family-meal`, word: `napkin`, ipa: `/ˈnæpkɪn/`, vi: `khăn giấy ăn`, exEn: `Can you get a napkin?`, exVi: `Con lấy giúp ba tờ giấy ăn được không?` },
+      { id: `v044`, cat: `family-meal`, word: `yummy`, ipa: `/ˈjʌmi/`, vi: `ngon tuyệt`, exEn: `Is the soup yummy?`, exVi: `Canh có ngon không con?` },
+      { id: `v045`, cat: `family-meal`, word: `sweet`, ipa: `/swiːt/`, vi: `ngọt / dễ thương`, exEn: `You are so sweet!`, exVi: `Con thật là ngọt ngào!` },
+      { id: `v046`, cat: `family-meal`, word: `slowly`, ipa: `/ˈsləʊli/`, vi: `chậm rãi`, exEn: `Eat slowly, sweetie.`, exVi: `Ăn chậm thôi con yêu.` },
+      { id: `v047`, cat: `family-meal`, word: `enough`, ipa: `/ɪˈnʌf/`, vi: `đủ rồi`, exEn: `Is it enough or you want more?`, exVi: `Thế đủ chưa hay con muốn thêm?` },
+      { id: `v048`, cat: `family-meal`, word: `kitchen`, ipa: `/ˈkɪtʃɪn/`, vi: `nhà bếp`, exEn: `Let's go to the kitchen!`, exVi: `Mình vào bếp thôi!` },
+      { id: `v049`, cat: `family-meal`, word: `table`, ipa: `/ˈteɪbl/`, vi: `cái bàn`, exEn: `Come sit at the table.`, exVi: `Lại ngồi vào bàn ăn đi con.` },
+      { id: `v050`, cat: `family-meal`, word: `delicious`, ipa: `/dɪˈlɪʃəs/`, vi: `ngon miệng`, exEn: `This breakfast is delicious!`, exVi: `Bữa sáng này ngon quá!` },
+
+      // 3. Đồ chơi, Cảm xúc & Nếp sống (25)
+      { id: `v051`, cat: `family-play`, word: `toy`, ipa: `/tɔɪ/`, vi: `đồ chơi`, exEn: `Put your toys away, please.`, exVi: `Con cất đồ chơi vào chỗ nhé.` },
+      { id: `v052`, cat: `family-play`, word: `clean up`, ipa: `/kliːn ʌp/`, vi: `dọn dẹp`, exEn: `Clean-up time!`, exVi: `Đến giờ dọn dẹp rồi!` },
+      { id: `v053`, cat: `family-play`, word: `put away`, ipa: `/pʊt əˈweɪ/`, vi: `cất gọn đi`, exEn: `Let's put away the toys.`, exVi: `Mình cùng cất gọn đồ chơi nào.` },
+      { id: `v054`, cat: `family-play`, word: `share`, ipa: `/ʃeər/`, vi: `chia sẻ`, exEn: `Sharing is caring!`, exVi: `Chia sẻ là quan tâm!` },
+      { id: `v055`, cat: `family-play`, word: `turn`, ipa: `/tɜːrn/`, vi: `lượt`, exEn: `It's your turn now!`, exVi: `Đến lượt con rồi đấy!` },
+      { id: `v056`, cat: `family-play`, word: `patient`, ipa: `/ˈpeɪʃnt/`, vi: `kiên nhẫn`, exEn: `Be patient! Calm down.`, exVi: `Kiên nhẫn nào con! Bình tĩnh nhé.` },
+      { id: `v057`, cat: `family-play`, word: `quiet`, ipa: `/ˈkwaɪət/`, vi: `yên lặng`, exEn: `Keep quiet, please.`, exVi: `Giữ yên lặng nhé con.` },
+      { id: `v058`, cat: `family-play`, word: `loud`, ipa: `/laʊd/`, vi: `ồn / to tiếng`, exEn: `You are a bit too loud.`, exVi: `Con nói hơi to quá rồi.` },
+      { id: `v059`, cat: `family-play`, word: `careful`, ipa: `/ˈkeəfl/`, vi: `cẩn thận`, exEn: `Be careful!`, exVi: `Cẩn thận nhé con!` },
+      { id: `v060`, cat: `family-play`, word: `safe`, ipa: `/seɪf/`, vi: `an toàn`, exEn: `Stay safe on the bike.`, exVi: `Đi xe an toàn nhé con.` },
+      { id: `v061`, cat: `family-play`, word: `hurt`, ipa: `/hɜːrt/`, vi: `đau`, exEn: `Where does it hurt?`, exVi: `Con bị đau ở đâu?` },
+      { id: `v062`, cat: `family-play`, word: `brave`, ipa: `/breɪv/`, vi: `dũng cảm`, exEn: `You are very brave!`, exVi: `Con thật dũng cảm!` },
+      { id: `v063`, cat: `family-play`, word: `proud`, ipa: `/praʊd/`, vi: `tự hào`, exEn: `I'm so proud of you!`, exVi: `Ba rất tự hào về con!` },
+      { id: `v064`, cat: `family-play`, word: `happy`, ipa: `/ˈhæpi/`, vi: `vui vẻ`, exEn: `Are you happy today?`, exVi: `Hôm nay con có vui không?` },
+      { id: `v065`, cat: `family-play`, word: `excited`, ipa: `/ɪkˈsaɪtɪd/`, vi: `hào hứng`, exEn: `I'm excited to play with you!`, exVi: `Ba rất hào hứng chơi cùng con!` },
+      { id: `v066`, cat: `family-play`, word: `tired`, ipa: `/ˈtaɪərd/`, vi: `mệt mỏi`, exEn: `Are you tired?`, exVi: `Con có mệt không?` },
+      { id: `v067`, cat: `family-play`, word: `sad`, ipa: `/sæd/`, vi: `buồn`, exEn: `Why are you sad?`, exVi: `Sao con lại buồn thế?` },
+      { id: `v068`, cat: `family-play`, word: `scared`, ipa: `/skeərd/`, vi: `sợ hãi`, exEn: `Don't be scared, Dad is here.`, exVi: `Đừng sợ, có ba ở đây rồi.` },
+      { id: `v069`, cat: `family-play`, word: `sorry`, ipa: `/ˈsɒri/`, vi: `xin lỗi`, exEn: `Say sorry when you bump someone.`, exVi: `Nói xin lỗi khi lỡ va vào ai nhé.` },
+      { id: `v070`, cat: `family-play`, word: `please`, ipa: `/pliːz/`, vi: `làm ơn / nhé`, exEn: `Help me, please.`, exVi: `Giúp ba một tay nhé.` },
+      { id: `v071`, cat: `family-play`, word: `thank you`, ipa: `/ˈθæŋk juː/`, vi: `cảm ơn`, exEn: `Say thank you!`, exVi: `Con nói cảm ơn đi nào!` },
+      { id: `v072`, cat: `family-play`, word: `welcome`, ipa: `/ˈwelkəm/`, vi: `không có chi`, exEn: `You're welcome, Bảo An!`, exVi: `Không có chi đâu con!` },
+      { id: `v073`, cat: `family-play`, word: `story`, ipa: `/ˈstɔːri/`, vi: `câu chuyện`, exEn: `Do you want a bedtime story?`, exVi: `Con có muốn nghe kể chuyện trước khi ngủ không?` },
+      { id: `v074`, cat: `family-play`, word: `dream`, ipa: `/driːm/`, vi: `giấc mơ`, exEn: `Sweet dreams!`, exVi: `Chúc con mơ đẹp!` },
+      { id: `v075`, cat: `family-play`, word: `goodnight`, ipa: `/ˌɡʊdˈnaɪt/`, vi: `chúc ngủ ngon`, exEn: `Goodnight, I love you!`, exVi: `Ngủ ngon nhé, ba yêu con!` },
+
+      // 4. Khoa học tự nhiên - Science (25)
+      { id: `v076`, cat: `stem-science`, word: `science`, ipa: `/ˈsaɪəns/`, vi: `khoa học`, exEn: `Science explains how nature works.`, exVi: `Khoa học giải thích cách tự nhiên vận hành.` },
+      { id: `v077`, cat: `stem-science`, word: `nature`, ipa: `/ˈneɪtʃər/`, vi: `tự nhiên`, exEn: `Look at nature outside.`, exVi: `Hãy quan sát thiên nhiên bên ngoài.` },
+      { id: `v078`, cat: `stem-science`, word: `energy`, ipa: `/ˈenərdʒi/`, vi: `năng lượng`, exEn: `Solar panels turn light into energy.`, exVi: `Pin mặt trời biến ánh sáng thành năng lượng.` },
+      { id: `v079`, cat: `stem-science`, word: `force`, ipa: `/fɔːrs/`, vi: `lực`, exEn: `Push and pull are types of force.`, exVi: `Đẩy và kéo là các dạng lực.` },
+      { id: `v080`, cat: `stem-science`, word: `gravity`, ipa: `/ˈɡrævəti/`, vi: `trọng lực`, exEn: `Gravity pulls the ball down.`, exVi: `Trọng lực kéo quả bóng rơi xuống.` },
+      { id: `v081`, cat: `stem-science`, word: `friction`, ipa: `/ˈfrɪkʃn/`, vi: `ma sát`, exEn: `Oil reduces friction in gears.`, exVi: `Dầu làm giảm ma sát ở bánh răng.` },
+      { id: `v082`, cat: `stem-science`, word: `motion`, ipa: `/ˈməʊʃn/`, vi: `chuyển động`, exEn: `Record the motion of the car.`, exVi: `Ghi lại chuyển động của chiếc xe.` },
+      { id: `v083`, cat: `stem-science`, word: `speed`, ipa: `/spiːd/`, vi: `tốc độ`, exEn: `Check the motor speed.`, exVi: `Kiểm tra tốc độ động cơ.` },
+      { id: `v084`, cat: `stem-science`, word: `heat`, ipa: `/hiːt/`, vi: `nhiệt lượng`, exEn: `Heat transfers through metal.`, exVi: `Nhiệt truyền qua kim loại.` },
+      { id: `v085`, cat: `stem-science`, word: `light`, ipa: `/laɪt/`, vi: `ánh sáng`, exEn: `Plants need light to grow.`, exVi: `Cây cần ánh sáng để phát triển.` },
+      { id: `v086`, cat: `stem-science`, word: `sound`, ipa: `/saʊnd/`, vi: `âm thanh`, exEn: `Sound travels in waves.`, exVi: `Âm thanh truyền đi dưới dạng sóng.` },
+      { id: `v087`, cat: `stem-science`, word: `magnet`, ipa: `/ˈmæɡnət/`, vi: `nam châm`, exEn: `Test magnets and paper clips!`, exVi: `Cùng thử nam châm và kẹp giấy nào!` },
+      { id: `v088`, cat: `stem-science`, word: `electricity`, ipa: `/ɪˌlekˈtrɪsəti/`, vi: `điện năng`, exEn: `Be careful with electricity.`, exVi: `Hãy cẩn thận an toàn điện.` },
+      { id: `v089`, cat: `stem-science`, word: `battery`, ipa: `/ˈbætri/`, vi: `pin / ắc quy`, exEn: `Connect the battery to the LED.`, exVi: `Nối pin vào đèn LED.` },
+      { id: `v090`, cat: `stem-science`, word: `matter`, ipa: `/ˈmætər/`, vi: `vật chất`, exEn: `Matter exists in three states.`, exVi: `Vật chất tồn tại ở ba thể.` },
+      { id: `v091`, cat: `stem-science`, word: `liquid`, ipa: `/ˈlɪkwɪd/`, vi: `chất lỏng`, exEn: `Filter the dirty liquid.`, exVi: `Lọc chất lỏng bị đục.` },
+      { id: `v092`, cat: `stem-science`, word: `solid`, ipa: `/ˈsɒlɪd/`, vi: `chất rắn`, exEn: `Ice is a solid form of water.`, exVi: `Nước đá là thể rắn của nước.` },
+      { id: `v093`, cat: `stem-science`, word: `gas`, ipa: `/ɡæs/`, vi: `chất khí`, exEn: `Steam is water as a gas.`, exVi: `Hơi nước là nước ở thể khí.` },
+      { id: `v094`, cat: `stem-science`, word: `temperature`, ipa: `/ˈtemprətʃər/`, vi: `nhiệt độ`, exEn: `Measure the room temperature.`, exVi: `Đo nhiệt độ phòng.` },
+      { id: `v095`, cat: `stem-science`, word: `weather`, ipa: `/ˈweðər/`, vi: `thời tiết`, exEn: `Track the weather this week.`, exVi: `Theo dõi thời tiết tuần này.` },
+      { id: `v096`, cat: `stem-science`, word: `plant`, ipa: `/plɑːnt/`, vi: `thực vật / cây`, exEn: `Water the plant every morning.`, exVi: `Tưới cây mỗi sáng nhé.` },
+      { id: `v097`, cat: `stem-science`, word: `observe`, ipa: `/əbˈzɜːrv/`, vi: `quan sát`, exEn: `Observe what happens next.`, exVi: `Hãy quan sát xem điều gì xảy ra tiếp.` },
+      { id: `v098`, cat: `stem-science`, word: `predict`, ipa: `/prɪˈdɪkt/`, vi: `dự đoán`, exEn: `Can you predict if it floats?`, exVi: `Con dự đoán xem nó có nổi không?` },
+      { id: `v099`, cat: `stem-science`, word: `experiment`, ipa: `/ɪkˈsperɪmənt/`, vi: `thí nghiệm`, exEn: `Run the experiment safely.`, exVi: `Tiến hành thí nghiệm an toàn.` },
+      { id: `v100`, cat: `stem-science`, word: `evidence`, ipa: `/ˈevɪdəns/`, vi: `bằng chứng thực nghiệm`, exEn: `Use evidence to support your idea.`, exVi: `Dùng bằng chứng để bảo vệ ý tưởng.` },
+
+      // 5. Công nghệ & Số hóa - Technology (25)
+      { id: `v101`, cat: `stem-tech`, word: `technology`, ipa: `/tekˈnɒlədʒi/`, vi: `công nghệ`, exEn: `High school Technology is practical.`, exVi: `Môn Công nghệ THPT rất thực tiễn.` },
+      { id: `v102`, cat: `stem-tech`, word: `computer`, ipa: `/kəmˈpjuːtər/`, vi: `máy tính`, exEn: `Open the computer simulation.`, exVi: `Mở mô phỏng trên máy tính.` },
+      { id: `v103`, cat: `stem-tech`, word: `software`, ipa: `/ˈsɒftweər/`, vi: `phần mềm`, exEn: `Install the design software.`, exVi: `Cài đặt phần mềm thiết kế.` },
+      { id: `v104`, cat: `stem-tech`, word: `hardware`, ipa: `/ˈhɑːrdweər/`, vi: `phần cứng`, exEn: `Check the hardware connections.`, exVi: `Kiểm tra các kết nối phần cứng.` },
+      { id: `v105`, cat: `stem-tech`, word: `algorithm`, ipa: `/ˈælɡərɪðəm/`, vi: `thuật toán`, exEn: `Write a simple algorithm.`, exVi: `Viết một thuật toán đơn giản.` },
+      { id: `v106`, cat: `stem-tech`, word: `code`, ipa: `/kəʊd/`, vi: `mã lệnh / lập trình`, exEn: `Test your block-based code.`, exVi: `Chạy thử mã lập trình khối.` },
+      { id: `v107`, cat: `stem-tech`, word: `program`, ipa: `/ˈprəʊɡræm/`, vi: `chương trình`, exEn: `Program the robot to turn left.`, exVi: `Lập trình cho robot rẽ trái.` },
+      { id: `v108`, cat: `stem-tech`, word: `data`, ipa: `/ˈdeɪtə/`, vi: `dữ liệu`, exEn: `Collect data from the sensor.`, exVi: `Thu thập dữ liệu từ cảm biến.` },
+      { id: `v109`, cat: `stem-tech`, word: `digital`, ipa: `/ˈdɪdʒɪtl/`, vi: `kỹ thuật số`, exEn: `Build a digital multimeter.`, exVi: `Làm đồng hồ đo kỹ thuật số.` },
+      { id: `v110`, cat: `stem-tech`, word: `network`, ipa: `/ˈnetwɜːrk/`, vi: `mạng lưới`, exEn: `Connect to the school network.`, exVi: `Kết nối vào mạng nhà trường.` },
+      { id: `v111`, cat: `stem-tech`, word: `internet`, ipa: `/ˈɪntərnet/`, vi: `mạng Internet`, exEn: `Search safely on the internet.`, exVi: `Tìm kiếm an toàn trên Internet.` },
+      { id: `v112`, cat: `stem-tech`, word: `sensor`, ipa: `/ˈsensər/`, vi: `cảm biến`, exEn: `The light sensor turns on the lamp.`, exVi: `Cảm biến ánh sáng bật đèn.` },
+      { id: `v113`, cat: `stem-tech`, word: `microchip`, ipa: `/ˈmaɪkrəʊtʃɪp/`, vi: `vi mạch / chip`, exEn: `A microchip controls the system.`, exVi: `Vi mạch điều khiển toàn hệ thống.` },
+      { id: `v114`, cat: `stem-tech`, word: `screen`, ipa: `/skriːn/`, vi: `màn hình`, exEn: `Read the value on the screen.`, exVi: `Đọc giá trị hiển thị trên màn hình.` },
+      { id: `v115`, cat: `stem-tech`, word: `keyboard`, ipa: `/ˈkiːbɔːrd/`, vi: `bàn phím`, exEn: `Type the command on the keyboard.`, exVi: `Gõ câu lệnh trên bàn phím.` },
+      { id: `v116`, cat: `stem-tech`, word: `simulation`, ipa: `/ˌsɪmjuˈleɪʃn/`, vi: `mô phỏng`, exEn: `Run a circuit simulation first.`, exVi: `Chạy mô phỏng mạch trước nhé.` },
+      { id: `v117`, cat: `stem-tech`, word: `virtual`, ipa: `/ˈvɜːrtʃuəl/`, vi: `ảo (thực tế ảo)`, exEn: `Explore inside a virtual lab.`, exVi: `Khám phá bên trong phòng thí nghiệm ảo.` },
+      { id: `v118`, cat: `stem-tech`, word: `automation`, ipa: `/ˌɔːtəˈmeɪʃn/`, vi: `tự động hóa`, exEn: `Smart farming uses automation.`, exVi: `Nông nghiệp thông minh dùng tự động hóa.` },
+      { id: `v119`, cat: `stem-tech`, word: `robot`, ipa: `/ˈrəʊbɒt/`, vi: `người máy / robot`, exEn: `Debug the line-following robot.`, exVi: `Sửa lỗi cho robot dò đường.` },
+      { id: `v120`, cat: `stem-tech`, word: `smart`, ipa: `/smɑːrt/`, vi: `thông minh`, exEn: `Design a smart irrigation system.`, exVi: `Thiết kế hệ thống tưới thông minh.` },
+      { id: `v121`, cat: `stem-tech`, word: `device`, ipa: `/dɪˈvaɪs/`, vi: `thiết bị`, exEn: `Test this IoT device.`, exVi: `Kiểm thử thiết bị IoT này.` },
+      { id: `v122`, cat: `stem-tech`, word: `signal`, ipa: `/ˈsɪɡnəl/`, vi: `tín hiệu`, exEn: `Check the input signal.`, exVi: `Kiểm tra tín hiệu đầu vào.` },
+      { id: `v123`, cat: `stem-tech`, word: `storage`, ipa: `/ˈstɔːrɪdʒ/`, vi: `lưu trữ`, exEn: `Save the file to cloud storage.`, exVi: `Lưu tệp lên bộ nhớ đám mây.` },
+      { id: `v124`, cat: `stem-tech`, word: `update`, ipa: `/ʌpˈdeɪt/`, vi: `cập nhật`, exEn: `Update the firmware to version 2.`, exVi: `Cập nhật phần mềm điều khiển lên bản 2.` },
+      { id: `v125`, cat: `stem-tech`, word: `security`, ipa: `/sɪˈkjʊərəti/`, vi: `bảo mật / an ninh`, exEn: `Digital security protects your data.`, exVi: `An ninh số bảo vệ dữ liệu của bạn.` },
+
+      // 6. Kỹ thuật & Công nghệ THPT - Engineering (25)
+      { id: `v126`, cat: `stem-eng`, word: `engineering`, ipa: `/ˌendʒɪˈnɪərɪŋ/`, vi: `kỹ thuật`, exEn: `Follow the engineering design cycle.`, exVi: `Tuân theo chu trình thiết kế kỹ thuật.` },
+      { id: `v127`, cat: `stem-eng`, word: `design`, ipa: `/dɪˈzaɪn/`, vi: `thiết kế`, exEn: `Improve your bridge design.`, exVi: `Cải tiến thiết kế cây cầu của con.` },
+      { id: `v128`, cat: `stem-eng`, word: `blueprint`, ipa: `/ˈbluːprɪnt/`, vi: `bản vẽ kỹ thuật`, exEn: `Read the blueprint carefully.`, exVi: `Đọc kỹ bản vẽ kỹ thuật.` },
+      { id: `v129`, cat: `stem-eng`, word: `sketch`, ipa: `/sketʃ/`, vi: `phác thảo`, exEn: `Sketch three ideas on paper.`, exVi: `Phác thảo ba ý tưởng lên giấy.` },
+      { id: `v130`, cat: `stem-eng`, word: `prototype`, ipa: `/ˈprəʊtətaɪp/`, vi: `mẫu thử nghiệm`, exEn: `Build a fast prototype first.`, exVi: `Làm nhanh một mẫu thử đầu tiên.` },
+      { id: `v131`, cat: `stem-eng`, word: `model`, ipa: `/ˈmɒdl/`, vi: `mô hình`, exEn: `Assemble the 3D car model.`, exVi: `Lắp ráp mô hình ô tô 3D.` },
+      { id: `v132`, cat: `stem-eng`, word: `build`, ipa: `/bɪld/`, vi: `chế tạo / xây dựng`, exEn: `Build a bridge from 20 straws.`, exVi: `Làm cây cầu từ 20 ống hút.` },
+      { id: `v133`, cat: `stem-eng`, word: `test`, ipa: `/test/`, vi: `kiểm thử`, exEn: `Test how much weight it holds.`, exVi: `Thử xem nó chịu được bao nhiêu tải.` },
+      { id: `v134`, cat: `stem-eng`, word: `improve`, ipa: `/ɪmˈpruːv/`, vi: `cải tiến`, exEn: `How can we improve version two?`, exVi: `Làm sao để cải tiến phiên bản hai?` },
+      { id: `v135`, cat: `stem-eng`, word: `iterate`, ipa: `/ˈɪtəreɪt/`, vi: `lặp lại & tối ưu`, exEn: `Engineers iterate after every test.`, exVi: `Kỹ sư tối ưu lặp lại sau mỗi lần thử.` },
+      { id: `v136`, cat: `stem-eng`, word: `machine`, ipa: `/məˈʃiːn/`, vi: `máy móc`, exEn: `Simple machines make work easier.`, exVi: `Máy cơ đơn giản giúp làm việc nhẹ hơn.` },
+      { id: `v137`, cat: `stem-eng`, word: `engine`, ipa: `/ˈendʒɪn/`, vi: `động cơ`, exEn: `Explain how a four-stroke engine works.`, exVi: `Giải thích nguyên lý động cơ 4 kỳ.` },
+      { id: `v138`, cat: `stem-eng`, word: `gear`, ipa: `/ɡɪər/`, vi: `bánh răng`, exEn: `Two gears spin in opposite ways.`, exVi: `Hai bánh răng quay ngược chiều nhau.` },
+      { id: `v139`, cat: `stem-eng`, word: `lever`, ipa: `/ˈliːvər/`, vi: `đòn bẩy`, exEn: `Use a lever to lift the block.`, exVi: `Dùng đòn bẩy để nâng khối nặng.` },
+      { id: `v140`, cat: `stem-eng`, word: `pulley`, ipa: `/ˈpʊli/`, vi: `ròng rọc`, exEn: `A pulley changes force direction.`, exVi: `Ròng rọc giúp đổi hướng lực kéo.` },
+      { id: `v141`, cat: `stem-eng`, word: `circuit`, ipa: `/ˈsɜːrkɪt/`, vi: `mạch điện`, exEn: `Close the circuit to light the bulb.`, exVi: `Đóng kín mạch để bóng đèn sáng.` },
+      { id: `v142`, cat: `stem-eng`, word: `voltage`, ipa: `/ˈvəʊltɪdʒ/`, vi: `điện áp (V)`, exEn: `Check the 5-volt supply voltage.`, exVi: `Kiểm tra nguồn điện áp 5 Vôn.` },
+      { id: `v143`, cat: `stem-eng`, word: `current`, ipa: `/ˈkɜːrənt/`, vi: `dòng điện (I)`, exEn: `Measure the electric current.`, exVi: `Đo cường độ dòng điện.` },
+      { id: `v144`, cat: `stem-eng`, word: `resistor`, ipa: `/rɪˈzɪstər/`, vi: `điện trở`, exEn: `Add a resistor to protect the LED.`, exVi: `Mắc thêm điện trở để bảo vệ đèn LED.` },
+      { id: `v145`, cat: `stem-eng`, word: `switch`, ipa: `/swɪtʃ/`, vi: `công tắc`, exEn: `Press the switch to start.`, exVi: `Bấm công tắc để khởi động.` },
+      { id: `v146`, cat: `stem-eng`, word: `tool`, ipa: `/tuːl/`, vi: `dụng cụ`, exEn: `Put every tool back safely.`, exVi: `Cất mọi dụng cụ về đúng chỗ an toàn.` },
+      { id: `v147`, cat: `stem-eng`, word: `wrench`, ipa: `/rentʃ/`, vi: `cờ lê`, exEn: `Tighten the bolt with a wrench.`, exVi: `Siết chặt bu-lông bằng cờ lê.` },
+      { id: `v148`, cat: `stem-eng`, word: `screw`, ipa: `/skruː/`, vi: `ốc vít`, exEn: `Turn the screw clockwise.`, exVi: `Vặn ốc vít theo chiều kim đồng hồ.` },
+      { id: `v149`, cat: `stem-eng`, word: `material`, ipa: `/məˈtɪəriəl/`, vi: `vật liệu`, exEn: `Choose light and strong materials.`, exVi: `Chọn vật liệu vừa nhẹ vừa bền.` },
+      { id: `v150`, cat: `stem-eng`, word: `structure`, ipa: `/ˈstrʌktʃər/`, vi: `kết cấu`, exEn: `Triangles make a strong structure.`, exVi: `Hình tam giác tạo kết cấu rất vững.` },
+
+      // 7. Toán học & Đo lường - Math (25)
+      { id: `v151`, cat: `stem-math`, word: `math`, ipa: `/mæθ/`, vi: `toán học`, exEn: `Use math to balance the bridge.`, exVi: `Dùng toán học để cân bằng cây cầu.` },
+      { id: `v152`, cat: `stem-math`, word: `number`, ipa: `/ˈnʌmbər/`, vi: `con số`, exEn: `Count the numbers from 1 to 20.`, exVi: `Đếm số từ 1 đến 20 nào.` },
+      { id: `v153`, cat: `stem-math`, word: `measure`, ipa: `/ˈmeʒər/`, vi: `đo lường`, exEn: `Measure the flow rate carefully.`, exVi: `Đo lưu lượng nước thật cẩn thận.` },
+      { id: `v154`, cat: `stem-math`, word: `ruler`, ipa: `/ˈruːlər/`, vi: `thước kẻ`, exEn: `Draw straight lines with a ruler.`, exVi: `Kẻ đường thẳng bằng thước nhé.` },
+      { id: `v155`, cat: `stem-math`, word: `scale`, ipa: `/skeɪl/`, vi: `tỷ lệ / cái cân`, exEn: `Draw the part at 1:2 scale.`, exVi: `Vẽ chi tiết theo tỷ lệ 1:2.` },
+      { id: `v156`, cat: `stem-math`, word: `length`, ipa: `/leŋθ/`, vi: `chiều dài`, exEn: `What is the length of this rod?`, exVi: `Chiều dài thanh này là bao nhiêu?` },
+      { id: `v157`, cat: `stem-math`, word: `width`, ipa: `/wɪdθ/`, vi: `chiều rộng`, exEn: `Check the width of the frame.`, exVi: `Kiểm tra chiều rộng của khung.` },
+      { id: `v158`, cat: `stem-math`, word: `height`, ipa: `/haɪt/`, vi: `chiều cao`, exEn: `Adjust the height of the stand.`, exVi: `Điều chỉnh chiều cao giá đỡ.` },
+      { id: `v159`, cat: `stem-math`, word: `weight`, ipa: `/weɪt/`, vi: `trọng lượng`, exEn: `Test the bridge with 500g weight.`, exVi: `Thử tải cây cầu với quả cân 500g.` },
+      { id: `v160`, cat: `stem-math`, word: `volume`, ipa: `/ˈvɒljuːm/`, vi: `thể tích`, exEn: `Calculate the tank volume.`, exVi: `Tính thể tích của bể chứa.` },
+      { id: `v161`, cat: `stem-math`, word: `angle`, ipa: `/ˈæŋɡl/`, vi: `góc`, exEn: `Set the ramp at a 30-degree angle.`, exVi: `Đặt máng nghiêng ở góc 30 độ.` },
+      { id: `v162`, cat: `stem-math`, word: `degree`, ipa: `/dɪˈɡriː/`, vi: `độ (°)`, exEn: `Turn 90 degrees to the right.`, exVi: `Xoay 90 độ sang bên phải.` },
+      { id: `v163`, cat: `stem-math`, word: `circle`, ipa: `/ˈsɜːrkl/`, vi: `hình tròn`, exEn: `Draw a circle on the sheet.`, exVi: `Vẽ một hình tròn lên tờ giấy.` },
+      { id: `v164`, cat: `stem-math`, word: `diameter`, ipa: `/daɪˈæmɪtər/`, vi: `đường kính`, exEn: `Measure the shaft diameter.`, exVi: `Đo đường kính của trục.` },
+      { id: `v165`, cat: `stem-math`, word: `radius`, ipa: `/ˈreɪdiəs/`, vi: `bán kính`, exEn: `Radius is half the diameter.`, exVi: `Bán kính bằng một nửa đường kính.` },
+      { id: `v166`, cat: `stem-math`, word: `triangle`, ipa: `/ˈtraɪæŋɡl/`, vi: `hình tam giác`, exEn: `Build truss triangles for strength.`, exVi: `Tạo khung giàn tam giác để tăng độ cứng.` },
+      { id: `v167`, cat: `stem-math`, word: `square`, ipa: `/skweər/`, vi: `hình vuông / bình phương`, exEn: `Cut a 10cm square base.`, exVi: `Cắt một tấm đế vuông 10cm.` },
+      { id: `v168`, cat: `stem-math`, word: `balance`, ipa: `/ˈbæləns/`, vi: `cân bằng`, exEn: `Balance the blocks so it stands.`, exVi: `Cân bằng các khối để nó đứng vững.` },
+      { id: `v169`, cat: `stem-math`, word: `ratio`, ipa: `/ˈreɪʃiəʊ/`, vi: `tỷ số`, exEn: `Calculate the gear ratio.`, exVi: `Tính tỷ số truyền của bộ bánh răng.` },
+      { id: `v170`, cat: `stem-math`, word: `percent`, ipa: `/pərˈsent/`, vi: `phần trăm (%)`, exEn: `Improve efficiency by 20 percent.`, exVi: `Tăng hiệu suất thêm 20 phần trăm.` },
+      { id: `v171`, cat: `stem-math`, word: `average`, ipa: `/ˈævərɪdʒ/`, vi: `trung bình`, exEn: `Find the average of three trials.`, exVi: `Tính trung bình của ba lần thử.` },
+      { id: `v172`, cat: `stem-math`, word: `graph`, ipa: `/ɡræf/`, vi: `đồ thị / biểu đồ`, exEn: `Plot the test results on a graph.`, exVi: `Vẽ kết quả thử nghiệm lên biểu đồ.` },
+      { id: `v173`, cat: `stem-math`, word: `axis`, ipa: `/ˈæksɪs/`, vi: `trục tọa độ`, exEn: `Label the X and Y axis.`, exVi: `Ghi nhãn cho trục X và trục Y.` },
+      { id: `v174`, cat: `stem-math`, word: `calculate`, ipa: `/ˈkælkjuleɪt/`, vi: `tính toán`, exEn: `Calculate the total resistance.`, exVi: `Tính tổng điện trở mạch.` },
+      { id: `v175`, cat: `stem-math`, word: `accurate`, ipa: `/ˈækjərət/`, vi: `chính xác`, exEn: `Make sure the reading is accurate.`, exVi: `Đảm bảo số đo thật chính xác.` },
+
+      // 8. Nghiên cứu KHKT & Dự án STEM (25)
+      { id: `v176`, cat: `stem-khkt`, word: `research`, ipa: `/rɪˈsɜːrtʃ/`, vi: `nghiên cứu`, exEn: `Start your KHKT research early.`, exVi: `Bắt đầu nghiên cứu KHKT từ sớm.` },
+      { id: `v177`, cat: `stem-khkt`, word: `project`, ipa: `/ˈprɒdʒekt/`, vi: `dự án`, exEn: `Our STEM project solves real problems.`, exVi: `Dự án STEM giải quyết vấn đề thực tế.` },
+      { id: `v178`, cat: `stem-khkt`, word: `topic`, ipa: `/ˈtɒpɪk/`, vi: `đề tài / chủ đề`, exEn: `Choose a practical topic.`, exVi: `Chọn một đề tài mang tính ứng dụng.` },
+      { id: `v179`, cat: `stem-khkt`, word: `problem`, ipa: `/ˈprɒbləm/`, vi: `vấn đề`, exEn: `Define the real-world problem.`, exVi: `Xác định rõ vấn đề thực tiễn.` },
+      { id: `v180`, cat: `stem-khkt`, word: `solution`, ipa: `/səˈluːʃn/`, vi: `giải pháp`, exEn: `Compare two possible solutions.`, exVi: `So sánh hai giải pháp khả thi.` },
+      { id: `v181`, cat: `stem-khkt`, word: `question`, ipa: `/ˈkwestʃən/`, vi: `câu hỏi nghiên cứu`, exEn: `Write a clear research question.`, exVi: `Viết câu hỏi nghiên cứu thật rõ.` },
+      { id: `v182`, cat: `stem-khkt`, word: `hypothesis`, ipa: `/haɪˈpɒθəsɪs/`, vi: `giả thuyết`, exEn: `Test your hypothesis with data.`, exVi: `Kiểm chứng giả thuyết bằng dữ liệu.` },
+      { id: `v183`, cat: `stem-khkt`, word: `method`, ipa: `/ˈmeθəd/`, vi: `phương pháp`, exEn: `Describe the testing method.`, exVi: `Mô tả phương pháp thử nghiệm.` },
+      { id: `v184`, cat: `stem-khkt`, word: `process`, ipa: `/ˈprəʊses/`, vi: `quy trình`, exEn: `Document the whole design process.`, exVi: `Ghi chép lại toàn bộ quy trình thiết kế.` },
+      { id: `v185`, cat: `stem-khkt`, word: `result`, ipa: `/rɪˈzʌlt/`, vi: `kết quả`, exEn: `Analyze the experiment results.`, exVi: `Phân tích kết quả thí nghiệm.` },
+      { id: `v186`, cat: `stem-khkt`, word: `conclusion`, ipa: `/kənˈkluːʒn/`, vi: `kết luận`, exEn: `Draw a conclusion from the chart.`, exVi: `Rút ra kết luận từ biểu đồ.` },
+      { id: `v187`, cat: `stem-khkt`, word: `team`, ipa: `/tiːm/`, vi: `nhóm / đội`, exEn: `Divide roles within your team.`, exVi: `Phân công vai trò trong nhóm.` },
+      { id: `v188`, cat: `stem-khkt`, word: `collaborate`, ipa: `/kəˈlæbəreɪt/`, vi: `hợp tác`, exEn: `Students collaborate on one prototype.`, exVi: `Học sinh hợp tác làm chung một mẫu thử.` },
+      { id: `v189`, cat: `stem-khkt`, word: `communicate`, ipa: `/kəˈmjuːnɪkeɪt/`, vi: `giao tiếp / truyền đạt`, exEn: `Communicate your findings clearly.`, exVi: `Trình bày kết quả thật rõ ràng.` },
+      { id: `v190`, cat: `stem-khkt`, word: `creative`, ipa: `/kriˈeɪtɪv/`, vi: `sáng tạo`, exEn: `Think of a creative way to reuse.`, exVi: `Nghĩ cách tái chế đầy sáng tạo.` },
+      { id: `v191`, cat: `stem-khkt`, word: `critical`, ipa: `/ˈkrɪtɪkl/`, vi: `phản biện`, exEn: `Practice critical thinking every day.`, exVi: `Rèn tư duy phản biện mỗi ngày.` },
+      { id: `v192`, cat: `stem-khkt`, word: `presentation`, ipa: `/ˌpreznˈteɪʃn/`, vi: `bài thuyết trình`, exEn: `Prepare a 3-minute presentation.`, exVi: `Chuẩn bị bài thuyết trình 3 phút.` },
+      { id: `v193`, cat: `stem-khkt`, word: `poster`, ipa: `/ˈpəʊstər/`, vi: `áp phích khoa học`, exEn: `Design a clean KHKT poster.`, exVi: `Thiết kế áp phích KHKT gọn đẹp.` },
+      { id: `v194`, cat: `stem-khkt`, word: `slide`, ipa: `/slaɪd/`, vi: `trang trình chiếu`, exEn: `Keep each slide simple and visual.`, exVi: `Giữ mỗi slide đơn giản và trực quan.` },
+      { id: `v195`, cat: `stem-khkt`, word: `report`, ipa: `/rɪˈpɔːrt/`, vi: `báo cáo`, exEn: `Write the final project report.`, exVi: `Viết báo cáo tổng kết dự án.` },
+      { id: `v196`, cat: `stem-khkt`, word: `jury`, ipa: `/ˈdʒʊəri/`, vi: `ban giám khảo`, exEn: `Answer the jury with confidence.`, exVi: `Trả lời ban giám khảo thật tự tin.` },
+      { id: `v197`, cat: `stem-khkt`, word: `award`, ipa: `/əˈwɔːrd/`, vi: `giải thưởng`, exEn: `Win an award at the science fair.`, exVi: `Đạt giải thưởng tại hội thi khoa học.` },
+      { id: `v198`, cat: `stem-khkt`, word: `innovation`, ipa: `/ˌɪnəˈveɪʃn/`, vi: `đổi mới sáng tạo`, exEn: `Technology education drives innovation.`, exVi: `Giáo dục công nghệ thúc đẩy sáng tạo.` },
+      { id: `v199`, cat: `stem-khkt`, word: `sustainable`, ipa: `/səˈsteɪnəbl/`, vi: `bền vững`, exEn: `Use sustainable local materials.`, exVi: `Dùng vật liệu địa phương bền vững.` },
+      { id: `v200`, cat: `stem-khkt`, word: `future`, ipa: `/ˈfjuːtʃər/`, vi: `tương lai`, exEn: `Build skills for the future!`, exVi: `Xây dựng kỹ năng cho tương lai!` }
+    ];
+
+    /* 30 Daily Family Dialogues with Bé Ngô Bảo An (6 situations x 5 = 30) */
+    const DIALOGUES_30 = [
+      // 1. Morning (5)
+      { id: `d01`, cat: `morning`, catLabel: `Buổi sáng`, dadEn: `Wake up, sweetie!`, dadPhonetic: `uêk ắp, xuýt-ti!`, dadVi: `Dậy đi nào con yêu!`, childEn: `Okay, Daddy!`, childVi: `Vâng ạ, ba!` },
+      { id: `d02`, cat: `morning`, catLabel: `Buổi sáng`, dadEn: `Morning, sunshine! Let's open the curtains.`, dadPhonetic: `mó-ning, xăn-sai(n)! lét(s) ô-p(ờ)n đờ cơ-t(ờ)n(z).`, dadVi: `Chào mặt trời nhỏ! Mình mở rèm cửa nhé.`, childEn: `It's so bright!`, childVi: `Sáng quá ba ơi!` },
+      { id: `d03`, cat: `morning`, catLabel: `Buổi sáng`, dadEn: `Have you brushed your teeth yet?`, dadPhonetic: `hev diu brắ(sh)t dio ti(th) dét?`, dadVi: `Bảo An đã đánh răng chưa đấy?`, childEn: `Yes, I have!`, childVi: `Con đánh rồi ạ!` },
+      { id: `d04`, cat: `morning`, catLabel: `Buổi sáng`, dadEn: `Put on your shoes and wear your hat, please.`, dadPhonetic: `pút on dio xu(z) en ue(r) dio hét, pli(z).`, dadVi: `Con đi giày và đội mũ vào nhé.`, childEn: `Got it!`, childVi: `Con xong ngay!` },
+      { id: `d05`, cat: `morning`, catLabel: `Buổi sáng`, dadEn: `Hurry up, please! Time to go.`, dadPhonetic: `hơ-ri ắp, pli(z)! tai(m) tu gâu.`, dadVi: `Nhanh lên chút con nhé! Đến giờ đi rồi.`, childEn: `Coming!`, childVi: `Con ra đây ạ!` },
+
+      // 2. Meal (5)
+      { id: `d06`, cat: `meal`, catLabel: `Bữa ăn`, dadEn: `Breakfast is ready! Let's wash our hands and eat.`, dadPhonetic: `brếc-phợt(st) iz ré-đi! lét(s) uó(sh) ao-ơ hen(dz) en i(t).`, dadVi: `Bữa sáng xong rồi! Mình rửa tay rồi ăn nhé.`, childEn: `Yay! Coming!`, childVi: `Hoan hô! Con tới đây!` },
+      { id: `d07`, cat: `meal`, catLabel: `Bữa ăn`, dadEn: `Are you hungry? What do you want to eat?`, dadPhonetic: `a diu hắng-gri? uót đờ diu uon(t) tu i(t)?`, dadVi: `Con đói chưa? Con muốn ăn món gì?`, childEn: `Noodles, please!`, childVi: `Cho con ăn mì ạ!` },
+      { id: `d08`, cat: `meal`, catLabel: `Bữa ăn`, dadEn: `Would you like a cup of water?`, dadPhonetic: `u(d) diu lai(k) ơ cắp ơ(v) uô-tờ?`, dadVi: `Con có muốn uống một cốc nước không?`, childEn: `Yes, please!`, childVi: `Dạ có ạ!` },
+      { id: `d09`, cat: `meal`, catLabel: `Bữa ăn`, dadEn: `Eat slowly, Bảo An!`, dadPhonetic: `i(t) xờ-lô-li, Bảo An!`, dadVi: `Ăn chậm thôi con nhé!`, childEn: `Okay, Daddy.`, childVi: `Vâng ạ, ba.` },
+      { id: `d10`, cat: `meal`, catLabel: `Bữa ăn`, dadEn: `Is it enough or do you want some more?`, dadPhonetic: `iz ít i-nắp(f) o đờ diu uon(t) xâm mo?`, dadVi: `Thế đủ chưa hay con muốn ăn thêm nữa?`, childEn: `No, thanks. I'm full!`, childVi: `Thôi ạ, con no rồi!` },
+
+      // 3. School (5)
+      { id: `d11`, cat: `school`, catLabel: `Đi học`, dadEn: `Take your backpack. Are you ready?`, dadPhonetic: `thêk dio béc-péc(k). a diu ré-đi?`, dadVi: `Cầm lấy ba lô con nhé. Sẵn sàng chưa?`, childEn: `Yes, I'm ready!`, childVi: `Con sẵn sàng rồi!` },
+      { id: `d12`, cat: `school`, catLabel: `Đi học`, dadEn: `Hold on tight and be careful!`, dadPhonetic: `hâu(ld) on tai(t) en bi ke-phờ(l)!`, dadVi: `Bám chắc vào và cẩn thận nhé con!`, childEn: `I will!`, childVi: `Con nhớ rồi ạ!` },
+      { id: `d13`, cat: `school`, catLabel: `Đi học`, dadEn: `You're home! Give Dad a hug!`, dadPhonetic: `diu-ơ hôm! ghív đe(d) ơ hắc(g)!`, dadVi: `Con về nhà rồi! Ôm ba một cái nào!`, childEn: `I'm home!`, childVi: `Con về rồi ạ!` },
+      { id: `d14`, cat: `school`, catLabel: `Đi học`, dadEn: `How was school today?`, dadPhonetic: `hao uơ(z) xcu(l) tu-đây?`, dadVi: `Hôm nay ở trường của con thế nào?`, childEn: `It was fun!`, childVi: `Vui lắm ba ạ!` },
+      { id: `d15`, cat: `school`, catLabel: `Đi học`, dadEn: `Tell me about your day, Bảo An.`, dadPhonetic: `theo(l) mi ơ-bao(t) dio đây, Bảo An.`, dadVi: `Kể cho ba nghe về ngày hôm nay của con đi.`, childEn: `I played with friends!`, childVi: `Con đã chơi với các bạn ạ!` },
+
+      // 4. Play (5)
+      { id: `d16`, cat: `play`, catLabel: `Giờ chơi`, dadEn: `Let's play together! Can Daddy play with you?`, dadPhonetic: `lét(s) plây tu-ghe-đờ! ken đe-đi plây uýt(th) diu?`, dadVi: `Mình cùng chơi nhé! Ba chơi cùng con được không?`, childEn: `Yes, let's play!`, childVi: `Vâng, mình cùng chơi!` },
+      { id: `d17`, cat: `play`, catLabel: `Giờ chơi`, dadEn: `Sharing is good! Sharing is caring!`, dadPhonetic: `xe-rinh(g) iz gu(d)! xe-rinh(g) iz ke-rinh(g)!`, dadVi: `Chia sẻ là ngoan! Chia sẻ là biết quan tâm!`, childEn: `Here you go!`, childVi: `Của ba đây ạ!` },
+      { id: `d18`, cat: `play`, catLabel: `Giờ chơi`, dadEn: `Wait a second! Be patient.`, dadPhonetic: `uêt ơ xé-cần(d)! bi pây-xần(t).`, dadVi: `Đợi một chút nhé! Kiên nhẫn nào con.`, childEn: `Okay, I'll wait.`, childVi: `Vâng, con đợi ạ.` },
+      { id: `d19`, cat: `play`, catLabel: `Giờ chơi`, dadEn: `Don't touch it, please. It's hot!`, dadPhonetic: `đôn(t) tắt(ch) ít, pli(z). ít(s) hót!`, dadVi: `Đừng chạm vào đó con nhé. Nóng đấy!`, childEn: `Okay, I won't.`, childVi: `Vâng, con không chạm ạ.` },
+      { id: `d20`, cat: `play`, catLabel: `Giờ chơi`, dadEn: `Clean-up time! Put your toys away, please.`, dadPhonetic: `clin-ắp tai(m)! pút dio toi(z) ơ-uây, pli(z).`, dadVi: `Hết giờ chơi rồi! Con cất đồ chơi đi nhé.`, childEn: `All done!`, childVi: `Con cất xong hết rồi!` },
+
+      // 5. Study & STEM curiosity (5)
+      { id: `d21`, cat: `study`, catLabel: `Học & STEM`, dadEn: `Open your book. Let's do your homework now.`, dadPhonetic: `ô-p(ờ)n dio búc. lét(s) đu dio hôm-uớc nao.`, dadVi: `Mở sách ra nào. Mình cùng làm bài tập nhé.`, childEn: `Okay, Dad!`, childVi: `Vâng ạ, ba!` },
+      { id: `d22`, cat: `study`, catLabel: `Học & STEM`, dadEn: `Do you need some help? Let me help you.`, dadPhonetic: `đờ diu ni(d) xâm hép(l)? lét mi hép(l) diu.`, dadVi: `Con có cần ba giúp không? Để ba hỗ trợ con.`, childEn: `Yes, help me please.`, childVi: `Vâng, ba giúp con với.` },
+      { id: `d23`, cat: `study`, catLabel: `Học & STEM`, dadEn: `Look! Let's build a straw bridge and test it!`, dadPhonetic: `lúc! lét(s) biu(d) ơ xtro brít(j) en té(st) ít!`, dadVi: `Nhìn kìa! Mình cùng làm cầu ống hút và thử tải nhé!`, childEn: `Cool! Let's try!`, childVi: `Tuyệt quá! Thử đi ba!` },
+      { id: `d24`, cat: `study`, catLabel: `Học & STEM`, dadEn: `Do like this! Give it a try.`, dadPhonetic: `đu lai(k) đít(s)! ghív ít ơ trai.`, dadVi: `Con làm thế này này! Thử lại một lần xem.`, childEn: `Look, I did it!`, childVi: `Nhìn nè, con làm được rồi!` },
+      { id: `d25`, cat: `study`, catLabel: `Học & STEM`, dadEn: `You're such a great helper!`, dadPhonetic: `diu-ơ xắt(ch) ơ grêt hép-lơ!`, dadVi: `Bảo An đúng là trợ lý nhỏ siêu cừ của ba!`, childEn: `Hehe, thank you!`, childVi: `Hihi, con cảm ơn ba!` },
+
+      // 6. Praise & Bedtime (5)
+      { id: `d26`, cat: `bedtime`, catLabel: `Ngủ ngon`, dadEn: `Well done! Good job, Bảo An!`, dadPhonetic: `uel đân! gu(d) gió(b), Bảo An!`, dadVi: `Giỏi lắm! Con làm rất tốt!`, childEn: `Thanks, Daddy!`, childVi: `Con cảm ơn ba!` },
+      { id: `d27`, cat: `bedtime`, catLabel: `Ngủ ngon`, dadEn: `I'm so proud of you!`, dadPhonetic: `ai(m) xâu prao(d) ơ(v) diu!`, dadVi: `Ba rất tự hào về con!`, childEn: `Thank you, Dad!`, childVi: `Con cảm ơn ba nhiều!` },
+      { id: `d28`, cat: `bedtime`, catLabel: `Ngủ ngon`, dadEn: `It's okay, sweetie. Don't worry, Dad is here.`, dadPhonetic: `ít(s) ô-kê, xuýt-ti. đôn(t) uơ-ri, đe(d) iz hia.`, dadVi: `Không sao đâu con yêu. Đừng lo, có ba đây rồi.`, childEn: `Hug, please.`, childVi: `Ôm con đi ba.` },
+      { id: `d29`, cat: `bedtime`, catLabel: `Ngủ ngon`, dadEn: `Time for bed now. Do you want a story?`, dadPhonetic: `tai(m) pho be(d) nao. đờ diu uon(t) ơ xto-ri?`, dadVi: `Đến giờ đi ngủ rồi. Con có muốn nghe truyện không?`, childEn: `Yes, please!`, childVi: `Dạ có ạ!` },
+      { id: `d30`, cat: `bedtime`, catLabel: `Ngủ ngon`, dadEn: `Sweet dreams, Bảo An! I love you.`, dadPhonetic: `xuýt đrim(z), Bảo An! ai lâ(v) diu.`, dadVi: `Mơ đẹp nhé Bảo An! Ba yêu con.`, childEn: `Love you too! You too!`, childVi: `Con cũng yêu ba! Ba ngủ ngon!` }
+    ];
+
+    /* 10-Frame Sentence Builder Stems & Slots */
+    const BUILDER_STEMS = [
+      { tpl: `Let's ___.`, vi: `Mình cùng … nào.` },
+      { tpl: `Time to ___.`, vi: `Tới giờ … rồi.` },
+      { tpl: `Where is your ___?`, vi: `… của con đâu rồi?` },
+      { tpl: `Do you want ___?`, vi: `Con có muốn … không?` },
+      { tpl: `Put on your ___.`, vi: `Con mặc / đeo … vào nhé.` },
+      { tpl: `Can you find the ___?`, vi: `Con tìm giúp ba … được không?` },
+      { tpl: `I like your ___.`, vi: `Ba rất thích … của con.` },
+      { tpl: `Give me the ___, please.`, vi: `Đưa ba … nhé.` },
+      { tpl: `Is it ___?`, vi: `Nó có … không con?` },
+      { tpl: `Wash your ___.`, vi: `Con rửa … đi.` }
+    ];
+
+    const BUILDER_SLOTS = [
+      { en: `eat breakfast`, vi: `ăn sáng`, compat: [0, 1] },
+      { en: `build a prototype`, vi: `lắp một mẫu thử STEM`, compat: [0, 1] },
+      { en: `read a book`, vi: `đọc sách`, compat: [0, 1] },
+      { en: `test the circuit`, vi: `kiểm thử mạch điện`, compat: [0, 1] },
+      { en: `backpack`, vi: `ba lô đi học`, compat: [2, 4, 5, 6, 7] },
+      { en: `spoon`, vi: `cái thìa`, compat: [2, 5, 7] },
+      { en: `milk`, vi: `sữa`, compat: [3, 5] },
+      { en: `more water`, vi: `thêm nước`, compat: [3] },
+      { en: `shoes`, vi: `đôi giày`, compat: [2, 4, 5, 6] },
+      { en: `hat`, vi: `cái mũ`, compat: [2, 4, 5, 6, 7] },
+      { en: `ruler`, vi: `thước đo`, compat: [2, 5, 7] },
+      { en: `gear model`, vi: `mô hình bánh răng`, compat: [2, 5, 6, 7] },
+      { en: `picture`, vi: `bức vẽ`, compat: [6] },
+      { en: `hot`, vi: `nóng`, compat: [8] },
+      { en: `accurate`, vi: `chính xác`, compat: [8] },
+      { en: `hands`, vi: `đôi tay`, compat: [9] },
+      { en: `face`, vi: `khuôn mặt`, compat: [9] }
+    ];
+
+    /* =========================================================================
+       2. PERSISTENT APP STATE (notebookAppApi)
+       ========================================================================= */
+    let appState = {
+      selectedMonth: 1,
+      selectedIpaId: `th_unvoiced`,
+      masteredIpa: [],
+      learnedVocab: [],
+      practicedDialogues: [],
+      dailyTasks: { morningIpa: false, eveningFamily: false, nightStem: false },
+      weekMilestones: { w1: false, w2: false, w3: false, w4: false },
+      streakDays: 0
+    };
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Non-fatal in preview environments
+      }
+      updateAllProgressUI();
+    }
+
+    /* =========================================================================
+       3. AUDIO & SPEECH SYNTHESIS (Safe + Tone Feedback)
+       ========================================================================= */
+    let audioCtx = null;
+    function playSoftChime(freq) {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === `suspended`) audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = `sine`;
+        osc.frequency.setValueAtTime(freq || 587.33, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.19);
+      } catch (e) {
+        // Ignore audio context block
+      }
+    }
+
+    function setAudioPill(text) {
+      const pill = document.getElementById(`audio-status-pill`);
+      if (pill) {
+        pill.innerHTML = `<i data-lucide="volume-2" aria-hidden="true"></i> ${escapeHtml(text)}`;
+        refreshIcons();
+      }
+    }
+
+    function speakText(text, rate, pitch) {
+      playSoftChime(523.25);
+      setAudioPill(`Đang đọc: "${text}"`);
+      try {
+        if (`speechSynthesis` in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = `en-US`;
+          utter.rate = rate || 0.9;
+          utter.pitch = pitch || 1.0;
+          const voices = window.speechSynthesis.getVoices();
+          const enVoice = voices.find(function(v) { return v.lang && v.lang.startsWith(`en`); });
+          if (enVoice) utter.voice = enVoice;
+          utter.onend = function() {
+            setAudioPill(`Sẵn sàng phát âm mẫu`);
+          };
+          window.speechSynthesis.speak(utter);
+        }
+      } catch (e) {
+        setAudioPill(`Đã phát âm hiệu ứng`);
+      }
+    }
+
+    function speakDialoguePair(dadText, childText) {
+      playSoftChime(587.33);
+      setAudioPill(`Hội thoại Ba & Bảo An`);
+      try {
+        if (`speechSynthesis` in window) {
+          window.speechSynthesis.cancel();
+          const u1 = new SpeechSynthesisUtterance(dadText);
+          u1.lang = `en-US`;
+          u1.rate = 0.85;
+          u1.pitch = 0.92;
+          const u2 = new SpeechSynthesisUtterance(childText);
+          u2.lang = `en-US`;
+          u2.rate = 0.95;
+          u2.pitch = 1.32;
+          u1.onend = function() {
+            window.speechSynthesis.speak(u2);
+          };
+          u2.onend = function() {
+            setAudioPill(`Sẵn sàng phát âm mẫu`);
+          };
+          window.speechSynthesis.speak(u1);
+        }
+      } catch (e) {
+        setAudioPill(`Đã phát âm hiệu ứng`);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    /* =========================================================================
+       4. 3D WEBGL HERO CONSTELLATION (Three.js)
+       ========================================================================= */
+    let hero3DScene = null;
+    let hero3DCamera = null;
+    let hero3DRenderer = null;
+    let hero3DNodes = [];
+    let hero3DRing = null;
+    let hero3DParticles = null;
+    let hero3DSpinning = true;
+    let hero3DRotY = 0.3;
+    let hero3DRotX = 0.22;
+    let hero3DDragging = false;
+    let hero3DLastX = 0;
+    let hero3DLastY = 0;
+    let hero3DAnimId = null;
+
+    function getTokenColor(tokenName) {
+      return getComputedStyle(document.documentElement).getPropertyValue(tokenName).trim() || `#c2207f`;
+    }
+
+    function initHero3D() {
+      const container = document.getElementById(`hero-3d-canvas-box`);
+      if (!container || typeof THREE === `undefined`) return;
+
+      const width = container.clientWidth || 440;
+      const height = container.clientHeight || 360;
+
+      hero3DScene = new THREE.Scene();
+      hero3DScene.background = new THREE.Color(getTokenColor(`--surface-container-low`));
+
+      hero3DCamera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+      hero3DCamera.position.set(0, 1.4, 7.2);
+      hero3DCamera.lookAt(0, 0, 0);
+
+      hero3DRenderer = new THREE.WebGLRenderer({ antialias: true });
+      hero3DRenderer.setSize(width, height);
+      hero3DRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      container.innerHTML = ``;
+      container.appendChild(hero3DRenderer.domElement);
+
+      // Lights
+      const ambient = new THREE.AmbientLight(getTokenColor(`--on-primary`), 0.85);
+      hero3DScene.add(ambient);
+
+      const dir1 = new THREE.DirectionalLight(getTokenColor(`--primary-container`), 1.1);
+      dir1.position.set(5, 7, 6);
+      hero3DScene.add(dir1);
+
+      const dir2 = new THREE.DirectionalLight(getTokenColor(`--tertiary`), 0.65);
+      dir2.position.set(-5, -3, 4);
+      hero3DScene.add(dir2);
+
+      // Central Group
+      const rootGroup = new THREE.Group();
+      rootGroup.name = `constellation`;
+      hero3DScene.add(rootGroup);
+
+      // Center Family + STEM Heart/Core (Icosahedron + Torus)
+      const coreGeo = new THREE.IcosahedronGeometry(1.05, 1);
+      const coreMat = new THREE.MeshStandardMaterial({
+        color: getTokenColor(`--primary`),
+        roughness: 0.25,
+        metalness: 0.15
+      });
+      const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+      rootGroup.add(coreMesh);
+
+      const ringGeo = new THREE.TorusGeometry(2.55, 0.06, 16, 80);
+      const ringMat = new THREE.MeshStandardMaterial({
+        color: getTokenColor(`--primary-container`),
+        roughness: 0.35
+      });
+      hero3DRing = new THREE.Mesh(ringGeo, ringMat);
+      hero3DRing.rotation.x = Math.PI / 2.25;
+      rootGroup.add(hero3DRing);
+
+      // 6 Orbiting 3D Nodes for Month 1..6
+      const geometries = [
+        new THREE.OctahedronGeometry(0.46, 0),
+        new THREE.BoxGeometry(0.65, 0.65, 0.65),
+        new THREE.SphereGeometry(0.42, 24, 24),
+        new THREE.ConeGeometry(0.44, 0.78, 6),
+        new THREE.CylinderGeometry(0.36, 0.36, 0.72, 16),
+        new THREE.DodecahedronGeometry(0.46, 0)
+      ];
+      const colors = [
+        getTokenColor(`--primary`),
+        getTokenColor(`--primary-container`),
+        getTokenColor(`--secondary`),
+        getTokenColor(`--tertiary`),
+        getTokenColor(`--data-4`),
+        getTokenColor(`--primary`)
+      ];
+
+      hero3DNodes = [];
+      for (let i = 0; i < 6; i++) {
+        const angle = (i / 6) * Math.PI * 2;
+        const mat = new THREE.MeshStandardMaterial({
+          color: colors[i],
+          roughness: 0.28,
+          metalness: 0.12
+        });
+        const mesh = new THREE.Mesh(geometries[i], mat);
+        mesh.position.set(Math.cos(angle) * 2.55, Math.sin(angle) * 0.45, Math.sin(angle) * 2.55);
+        mesh.userData = { month: i + 1, baseAngle: angle };
+        rootGroup.add(mesh);
+        hero3DNodes.push(mesh);
+      }
+
+      // Floating pink/grape dust particles
+      const partCount = 70;
+      const posArr = new Float32Array(partCount * 3);
+      for (let i = 0; i < partCount * 3; i++) {
+        posArr[i] = (Math.random() - 0.5) * 9;
+      }
+      const partGeo = new THREE.BufferGeometry();
+      partGeo.setAttribute(`position`, new THREE.BufferAttribute(posArr, 3));
+      const partMat = new THREE.PointsMaterial({
+        color: getTokenColor(`--primary-container`),
+        size: 0.11,
+        transparent: true,
+        opacity: 0.85
+      });
+      hero3DParticles = new THREE.Points(partGeo, partMat);
+      hero3DScene.add(hero3DParticles);
+
+      // Pointer drag & click raycasting
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      let downX = 0;
+      let downY = 0;
+
+      container.addEventListener(`pointerdown`, function(e) {
+        hero3DDragging = true;
+        hero3DLastX = e.clientX;
+        hero3DLastY = e.clientY;
+        downX = e.clientX;
+        downY = e.clientY;
+      });
+
+      window.addEventListener(`pointermove`, function(e) {
+        if (!hero3DDragging) return;
+        const dx = e.clientX - hero3DLastX;
+        const dy = e.clientY - hero3DLastY;
+        hero3DRotY += dx * 0.01;
+        hero3DRotX = Math.max(-0.6, Math.min(0.8, hero3DRotX + dy * 0.008));
+        hero3DLastX = e.clientX;
+        hero3DLastY = e.clientY;
+      });
+
+      window.addEventListener(`pointerup`, function(e) {
+        if (!hero3DDragging) return;
+        hero3DDragging = false;
+        const moved = Math.hypot(e.clientX - downX, e.clientY - downY);
+        if (moved < 6) {
+          const rect = container.getBoundingClientRect();
+          if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+            pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+            pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+            raycaster.setFromCamera(pointer, hero3DCamera);
+            const hits = raycaster.intersectObjects(hero3DNodes);
+            if (hits.length > 0 && hits[0].object.userData.month) {
+              selectHero3DMonth(hits[0].object.userData.month);
+            }
+          }
+        }
+      });
+
+      window.addEventListener(`resize`, function() {
+        if (!container || !hero3DRenderer || !hero3DCamera) return;
+        const w = container.clientWidth || 400;
+        const h = container.clientHeight || 340;
+        hero3DCamera.aspect = w / h;
+        hero3DCamera.updateProjectionMatrix();
+        hero3DRenderer.setSize(w, h);
+      });
+
+      const reduceMotion = window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+      if (reduceMotion) hero3DSpinning = false;
+
+      if (hero3DAnimId) cancelAnimationFrame(hero3DAnimId);
+      animateHero3D();
+    }
+
+    function animateHero3D() {
+      if (!hero3DRenderer || !hero3DScene || !hero3DCamera) return;
+      const rootGroup = hero3DScene.getObjectByName(`constellation`);
+      if (hero3DSpinning && !hero3DDragging) {
+        hero3DRotY += 0.0045;
+      }
+      if (rootGroup) {
+        rootGroup.rotation.y = hero3DRotY;
+        rootGroup.rotation.x = hero3DRotX;
+      }
+      hero3DNodes.forEach(function(node) {
+        const isSel = node.userData.month === appState.selectedMonth;
+        const targetScale = isSel ? 1.42 : 0.95;
+        node.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.12);
+        node.rotation.y += 0.012;
+        node.rotation.x += 0.008;
+      });
+      if (hero3DParticles) {
+        hero3DParticles.rotation.y -= 0.0012;
+      }
+      hero3DRenderer.render(hero3DScene, hero3DCamera);
+      hero3DAnimId = requestAnimationFrame(animateHero3D);
+    }
+
+    function toggleHeroSpin() {
+      hero3DSpinning = !hero3DSpinning;
+      const btn = document.getElementById(`btn-toggle-3d-spin`);
+      if (btn) {
+        btn.innerHTML = hero3DSpinning
+          ? `<i data-lucide="pause" aria-hidden="true"></i> Tạm dừng xoay 3D`
+          : `<i data-lucide="play" aria-hidden="true"></i> Tiếp tục xoay 3D`;
+        refreshIcons();
+      }
+    }
+
+    function renderHeroMonthButtons() {
+      const box = document.getElementById(`stage-3d-month-btns`);
+      if (!box) return;
+      box.innerHTML = ROADMAP_MONTHS.map(function(m) {
+        const activeClass = m.month === appState.selectedMonth ? `btn-primary` : `btn-soft`;
+        return `<button type="button" class="btn ${activeClass} btn-sm" onclick="selectHero3DMonth(${m.month})">T${m.month}</button>`;
+      }).join(``);
+    }
+
+    function selectHero3DMonth(monthNum) {
+      appState.selectedMonth = monthNum;
+      playSoftChime(440 + monthNum * 45);
+      const data = ROADMAP_MONTHS.find(function(m) { return m.month === monthNum; }) || ROADMAP_MONTHS[0];
+      const cap = document.getElementById(`stage-3d-caption`);
+      if (cap) {
+        cap.innerHTML = `
+          <div style="font-size: var(--label-size); font-weight: 700; color: var(--primary); text-transform: uppercase;">
+            Khối 3D Tháng ${data.month} — ${escapeHtml(data.phase)}
+          </div>
+          <div style="font-weight: 700; margin-top: var(--space-xs);">
+            ${escapeHtml(data.summary)}
+          </div>
+        `;
+      }
+      renderHeroMonthButtons();
+      renderRoadmapCards();
+      saveState();
+    }
+
+    /* =========================================================================
+       5. 6-MONTH ROADMAP & CHART.JS
+       ========================================================================= */
+    function renderRoadmapCards() {
+      const grid = document.getElementById(`roadmap-month-grid`);
+      const detail = document.getElementById(`roadmap-detail-panel`);
+      if (!grid || !detail) return;
+
+      grid.innerHTML = ROADMAP_MONTHS.map(function(m) {
+        const isActive = m.month === appState.selectedMonth;
+        return `
+          <button type="button" class="month-card ${isActive ? `active` : ``}" onclick="selectHero3DMonth(${m.month})">
+            <div class="month-card-phase">${escapeHtml(m.phase)}</div>
+            <div class="month-card-title">${escapeHtml(m.title)}</div>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-sm);">
+              <span class="badge">${m.vocabTarget} từ</span>
+              <span class="badge badge-grape">${m.fluencyPct}% tự tin</span>
+            </div>
+          </button>
+        `;
+      }).join(``);
+
+      const sel = ROADMAP_MONTHS.find(function(m) { return m.month === appState.selectedMonth; }) || ROADMAP_MONTHS[0];
+      detail.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+          <span class="badge badge-grape">Chi tiết Tháng ${sel.month}</span>
+          <span style="font-size: var(--label-size); font-weight: 700; color: var(--primary);">Mục tiêu tích lũy: ${sel.vocabTarget} từ</span>
+        </div>
+        <h3 class="subhead" style="margin-top: var(--space-sm);">${escapeHtml(sel.title)}</h3>
+        <p class="prose-body" style="margin-top: var(--space-xs);">${escapeHtml(sel.summary)}</p>
+        <ul style="margin: 0 0 var(--space-md) 0; padding-left: 1.2rem;">
+          ${sel.weeklyPlan.map(function(w) { return `<li style="margin-bottom: var(--space-xs);">${escapeHtml(w)}</li>`; }).join(``)}
+        </ul>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--space-sm);">
+          <div style="background: var(--rose-blush); border-radius: var(--rounded); padding: var(--space-md);">
+            <div class="control-label">Cùng bé Ngô Bảo An</div>
+            <div style="font-weight: 600; margin-top: var(--space-xs);">${escapeHtml(sel.familyBridge)}</div>
+          </div>
+          <div style="background: var(--sky-soft); border-radius: var(--rounded); padding: var(--space-md);">
+            <div class="control-label">Định hướng STEM &amp; KHKT</div>
+            <div style="font-weight: 600; margin-top: var(--space-xs);">${escapeHtml(sel.stemBridge)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function initRoadmapChart() {
+      const canvas = document.getElementById(`roadmap-growth-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+      const ctx = canvas.getContext(`2d`);
+
+      const pink = getTokenColor(`--data-1`);
+      const grape = getTokenColor(`--data-2`);
+      const plum = getTokenColor(`--on-surface-variant`);
+      const gridColor = getTokenColor(`--outline-variant`);
+
+      new Chart(ctx, {
+        data: {
+          labels: [`Tháng 1`, `Tháng 2`, `Tháng 3`, `Tháng 4`, `Tháng 5`, `Tháng 6`],
+          datasets: [
+            {
+              type: `bar`,
+              label: `Từ vựng tích lũy (từ)`,
+              data: ROADMAP_MONTHS.map(function(m) { return m.vocabTarget; }),
+              backgroundColor: pink,
+              borderRadius: 999,
+              borderSkipped: false,
+              yAxisID: `y`
+            },
+            {
+              type: `line`,
+              label: `Độ tự tin phản xạ (%)`,
+              data: ROADMAP_MONTHS.map(function(m) { return m.fluencyPct; }),
+              borderColor: grape,
+              backgroundColor: grape,
+              borderWidth: 3.5,
+              pointRadius: 6,
+              pointHoverRadius: 8,
+              tension: 0.35,
+              yAxisID: `y1`
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: `index`, intersect: false },
+          plugins: {
+            legend: {
+              position: `bottom`,
+              labels: { color: plum, font: { weight: `700` }, usePointStyle: true }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: plum, font: { weight: `600` } }
+            },
+            y: {
+              type: `linear`,
+              position: `left`,
+              min: 0,
+              max: 1300,
+              grid: { color: gridColor, tickBorderDash: [4, 4] },
+              ticks: { color: plum }
+            },
+            y1: {
+              type: `linear`,
+              position: `right`,
+              min: 0,
+              max: 100,
+              grid: { drawOnChartArea: false },
+              ticks: {
+                color: grape,
+                callback: function(v) { return v + `%`; }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    /* =========================================================================
+       6. IPA 44-SOUND LAB
+       ========================================================================= */
+    let currentIpaFilter = `all`;
+
+    function filterIpa(cat) {
+      currentIpaFilter = cat;
+      const btns = document.querySelectorAll(`#ipa-filter-tabs .pill-tab`);
+      btns.forEach(function(b) {
+        b.classList.toggle(`active`, b.dataset.ipaCat === cat);
+      });
+      renderIpaGrid();
+    }
+
+    function renderIpaGrid() {
+      const grid = document.getElementById(`ipa-matrix-grid`);
+      if (!grid) return;
+      const list = IPA_DATA.filter(function(item) {
+        if (currentIpaFilter === `all`) return true;
+        if (currentIpaFilter === `key`) return item.isKey;
+        return item.group === currentIpaFilter;
+      });
+
+      grid.innerHTML = list.map(function(item) {
+        const isSel = item.id === appState.selectedIpaId;
+        const isMastered = appState.masteredIpa.indexOf(item.id) !== -1;
+        return `
+          <button type="button" class="ipa-tile ${isSel ? `selected` : ``} ${isMastered ? `mastered` : ``}" onclick="selectIpa('${item.id}')">
+            ${item.isKey ? `<span class="ipa-key-dot" title="Âm điểm nghẽn"></span>` : ``}
+            <span class="ipa-symbol">${escapeHtml(item.symbol)}</span>
+            <span class="ipa-sample">${escapeHtml(item.sample.split(` · `)[0])}</span>
+          </button>
+        `;
+      }).join(``);
+
+      renderIpaInspector();
+    }
+
+    function selectIpa(id) {
+      appState.selectedIpaId = id;
+      const item = IPA_DATA.find(function(x) { return x.id === id; });
+      if (item) {
+        speakText(item.sample.replace(/ · /g, `, `), 0.85);
+      }
+      renderIpaGrid();
+      saveState();
+    }
+
+    function renderIpaInspector() {
+      const item = IPA_DATA.find(function(x) { return x.id === appState.selectedIpaId; }) || IPA_DATA[0];
+      const setEl = function(id, text) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+      setEl(`ipa-detail-type`, item.typeLabel);
+      setEl(`ipa-detail-symbol`, item.symbol);
+      setEl(`ipa-detail-example`, item.sample);
+      setEl(`ipa-detail-ipa-word`, item.wordIpa);
+      setEl(`ipa-detail-mouth`, item.mouth);
+      setEl(`ipa-detail-context`, item.context);
+
+      const keyTag = document.getElementById(`ipa-detail-key-tag`);
+      if (keyTag) keyTag.style.display = item.isKey ? `inline-flex` : `none`;
+
+      const markBtn = document.getElementById(`btn-mark-ipa`);
+      const isMastered = appState.masteredIpa.indexOf(item.id) !== -1;
+      if (markBtn) {
+        markBtn.innerHTML = isMastered
+          ? `<i data-lucide="check-circle-2" aria-hidden="true"></i> Đã luyện âm này`
+          : `<i data-lucide="check" aria-hidden="true"></i> Đánh dấu đã luyện`;
+        refreshIcons();
+      }
+    }
+
+    function speakCurrentIpa(rate) {
+      const item = IPA_DATA.find(function(x) { return x.id === appState.selectedIpaId; }) || IPA_DATA[0];
+      speakText(item.sample.replace(/ · /g, `. `), rate || 0.9);
+    }
+
+    function toggleCurrentIpaMastered() {
+      const id = appState.selectedIpaId;
+      const idx = appState.masteredIpa.indexOf(id);
+      if (idx === -1) {
+        appState.masteredIpa.push(id);
+        playSoftChime(698.46);
+      } else {
+        appState.masteredIpa.splice(idx, 1);
+      }
+      renderIpaGrid();
+      saveState();
+    }
+
+    /* =========================================================================
+       7. 200-WORD VOCABULARY EXPLORER & 3D FLASHCARD
+       ========================================================================= */
+    let vocabPage = 1;
+    const VOCAB_PER_PAGE = 12;
+    let currentFlashcardIdx = 0;
+
+    function getFilteredVocab() {
+      const searchEl = document.getElementById(`vocab-search-input`);
+      const catEl = document.getElementById(`vocab-cat-select`);
+      const statusEl = document.getElementById(`vocab-status-select`);
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const cat = catEl ? catEl.value : `all`;
+      const st = statusEl ? statusEl.value : `all`;
+
+      return VOCAB_200.filter(function(w) {
+        if (cat !== `all` && w.cat !== cat) return false;
+        const isLearned = appState.learnedVocab.indexOf(w.id) !== -1;
+        if (st === `learned` && !isLearned) return false;
+        if (st === `unlearned` && isLearned) return false;
+        if (q) {
+          const hay = `${w.word} ${w.vi} ${w.exEn} ${w.exVi}`.toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+    }
+
+    function handleVocabFilterChange() {
+      vocabPage = 1;
+      currentFlashcardIdx = 0;
+      renderVocabGrid();
+      renderFlashcard();
+    }
+
+    function renderVocabGrid() {
+      const grid = document.getElementById(`vocab-grid`);
+      const info = document.getElementById(`vocab-page-info`);
+      const prevBtn = document.getElementById(`btn-vocab-prev`);
+      const nextBtn = document.getElementById(`btn-vocab-next`);
+      if (!grid) return;
+
+      const list = getFilteredVocab();
+      const totalPages = Math.max(1, Math.ceil(list.length / VOCAB_PER_PAGE));
+      if (vocabPage > totalPages) vocabPage = totalPages;
+
+      const start = (vocabPage - 1) * VOCAB_PER_PAGE;
+      const slice = list.slice(start, start + VOCAB_PER_PAGE);
+
+      if (slice.length === 0) {
+        grid.innerHTML = `<div class="card" style="grid-column: 1 / -1;">Không tìm thấy từ vựng khớp bộ lọc. Hãy xóa từ khóa tìm kiếm hoặc chọn "Tất cả trạng thái".</div>`;
+      } else {
+        grid.innerHTML = slice.map(function(w) {
+          const isLearned = appState.learnedVocab.indexOf(w.id) !== -1;
+          return `
+            <div class="vocab-card ${isLearned ? `learned` : ``}">
+              <div>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-xs);">
+                  <span style="font-size: var(--label-size); font-weight: 700; color: var(--secondary);">${escapeHtml(VOCAB_CATEGORIES[w.cat] || ``)}</span>
+                </div>
+                <div class="vocab-word">${escapeHtml(w.word)}</div>
+                <div class="vocab-ipa">${escapeHtml(w.ipa)}</div>
+                <div class="vocab-meaning">${escapeHtml(w.vi)}</div>
+              </div>
+              <div class="vocab-actions">
+                <button type="button" class="btn btn-soft btn-sm" onclick="speakText('${w.word.replace(/'/g, `\\'`)}', 0.85)" aria-label="Nghe từ ${escapeHtml(w.word)}">
+                  <i data-lucide="volume-2" aria-hidden="true"></i>
+                  Nghe
+                </button>
+                <button type="button" class="btn ${isLearned ? `btn-primary` : `btn-soft`} btn-sm" onclick="toggleVocabLearned('${w.id}')">
+                  <i data-lucide="${isLearned ? `check-circle-2` : `circle`}" aria-hidden="true"></i>
+                  ${isLearned ? `Đã thuộc` : `Thuộc`}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      if (info) info.textContent = `Hiển thị ${slice.length} / ${list.length} từ · Trang ${vocabPage}/${totalPages}`;
+      if (prevBtn) prevBtn.disabled = vocabPage <= 1;
+      if (nextBtn) nextBtn.disabled = vocabPage >= totalPages;
+      refreshIcons();
+    }
+
+    function changeVocabPage(delta) {
+      vocabPage += delta;
+      renderVocabGrid();
+    }
+
+    function toggleVocabLearned(wordId) {
+      const idx = appState.learnedVocab.indexOf(wordId);
+      if (idx === -1) {
+        appState.learnedVocab.push(wordId);
+        playSoftChime(659.25);
+      } else {
+        appState.learnedVocab.splice(idx, 1);
+      }
+      renderVocabGrid();
+      renderFlashcard();
+      saveState();
+    }
+
+    /* 3D Flashcard Functions */
+    function renderFlashcard() {
+      const list = getFilteredVocab();
+      const fc = document.getElementById(`vocab-flashcard`);
+      if (list.length === 0) return;
+      if (currentFlashcardIdx >= list.length) currentFlashcardIdx = 0;
+      const w = list[currentFlashcardIdx];
+
+      const setTxt = function(id, txt) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+      setTxt(`fc-cat-badge`, VOCAB_CATEGORIES[w.cat] || `Từ vựng`);
+      setTxt(`fc-index-label`, `Thẻ ${currentFlashcardIdx + 1} / ${list.length}`);
+      setTxt(`fc-word`, w.word);
+      setTxt(`fc-ipa`, w.ipa);
+      setTxt(`fc-meaning`, w.vi);
+      setTxt(`fc-example-en`, `"${w.exEn}"`);
+      setTxt(`fc-example-vi`, `"${w.exVi}"`);
+
+      const markBtn = document.getElementById(`fc-mark-btn`);
+      const isLearned = appState.learnedVocab.indexOf(w.id) !== -1;
+      if (markBtn) {
+        markBtn.innerHTML = isLearned
+          ? `<i data-lucide="check-circle-2" aria-hidden="true"></i> Đã thuộc`
+          : `<i data-lucide="check" aria-hidden="true"></i> Đã thuộc từ này`;
+      }
+      if (fc) fc.classList.remove(`flipped`);
+      refreshIcons();
+    }
+
+    function flipFlashcard() {
+      const fc = document.getElementById(`vocab-flashcard`);
+      if (fc) {
+        fc.classList.toggle(`flipped`);
+        playSoftChime(523.25);
+      }
+    }
+
+    function handleFlashcardKey(e) {
+      if (e.key === `Enter` || e.key === ` `) {
+        e.preventDefault();
+        flipFlashcard();
+      }
+    }
+
+    function stepFlashcard(delta) {
+      const list = getFilteredVocab();
+      if (list.length === 0) return;
+      currentFlashcardIdx = (currentFlashcardIdx + delta + list.length) % list.length;
+      renderFlashcard();
+    }
+
+    function randomFlashcard() {
+      const list = getFilteredVocab();
+      if (list.length === 0) return;
+      currentFlashcardIdx = Math.floor(Math.random() * list.length);
+      renderFlashcard();
+    }
+
+    function speakFlashcardWord(rate) {
+      const list = getFilteredVocab();
+      if (list.length === 0) return;
+      speakText(list[currentFlashcardIdx].word, rate);
+    }
+
+    function speakFlashcardExample() {
+      const list = getFilteredVocab();
+      if (list.length === 0) return;
+      speakText(list[currentFlashcardIdx].exEn, 0.9);
+    }
+
+    function toggleFlashcardLearned() {
+      const list = getFilteredVocab();
+      if (list.length === 0) return;
+      toggleVocabLearned(list[currentFlashcardIdx].id);
+    }
+
+    /* =========================================================================
+       8. 30 FAMILY DIALOGUES & 10-FRAME BUILDER
+       ========================================================================= */
+    let currentDialogueFilter = `all`;
+
+    function filterDialogues(cat) {
+      currentDialogueFilter = cat;
+      const btns = document.querySelectorAll(`#dialogue-filter-tabs .pill-tab`);
+      btns.forEach(function(b) {
+        b.classList.toggle(`active`, b.dataset.dlgCat === cat);
+      });
+      renderDialogues();
+    }
+
+    function renderDialogues() {
+      const grid = document.getElementById(`dialogue-grid`);
+      if (!grid) return;
+      const list = DIALOGUES_30.filter(function(d) {
+        return currentDialogueFilter === `all` || d.cat === currentDialogueFilter;
+      });
+
+      grid.innerHTML = list.map(function(d, idx) {
+        const isDone = appState.practicedDialogues.indexOf(d.id) !== -1;
+        return `
+          <article class="dialogue-card ${isDone ? `practiced` : ``}">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+              <span class="badge badge-grape">${escapeHtml(d.catLabel)}</span>
+              <span style="font-size: var(--label-size); font-weight: 700; color: var(--on-surface-variant);">Mẫu #${d.id.replace(`d`, ``)}</span>
+            </div>
+            <div class="bubble-dad">
+              <div style="font-size: var(--label-size); font-weight: 700; color: var(--primary); text-transform: uppercase;">Ba Vũ Ngô nói</div>
+              <div style="font-weight: 800; font-size: 1.1rem; color: var(--on-surface); margin-top: 2px;">${escapeHtml(d.dadEn)}</div>
+              <div class="phonetic-hint">Cách đọc: ${escapeHtml(d.dadPhonetic)}</div>
+              <div style="font-size: var(--label-size); color: var(--on-surface-variant); margin-top: 2px;">${escapeHtml(d.dadVi)}</div>
+            </div>
+            <div class="bubble-child">
+              <div style="font-size: var(--label-size); font-weight: 700; color: var(--secondary); text-transform: uppercase;">Bé Bảo An đáp</div>
+              <div style="font-weight: 800; color: var(--on-surface);">${escapeHtml(d.childEn)} <span style="font-weight: 500; color: var(--on-surface-variant);">(${escapeHtml(d.childVi)})</span></div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); margin-top: auto;">
+              <button type="button" class="btn btn-soft btn-sm" onclick="speakDialogueCard('${d.id}')">
+                <i data-lucide="volume-2" aria-hidden="true"></i>
+                Nghe Ba &amp; Con
+              </button>
+              <button type="button" class="btn ${isDone ? `btn-primary` : `btn-soft`} btn-sm" onclick="toggleDialoguePracticed('${d.id}')">
+                <i data-lucide="${isDone ? `check-circle-2` : `circle`}" aria-hidden="true"></i>
+                ${isDone ? `Đã thực hành` : `Đánh dấu đã nói`}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join(``);
+      refreshIcons();
+    }
+
+    function speakDialogueCard(id) {
+      const d = DIALOGUES_30.find(function(x) { return x.id === id; });
+      if (d) speakDialoguePair(d.dadEn, d.childEn);
+    }
+
+    function toggleDialoguePracticed(id) {
+      const idx = appState.practicedDialogues.indexOf(id);
+      if (idx === -1) {
+        appState.practicedDialogues.push(id);
+        playSoftChime(698.46);
+      } else {
+        appState.practicedDialogues.splice(idx, 1);
+      }
+      renderDialogues();
+      saveState();
+    }
+
+    /* 10-Frame Sentence Builder */
+    function initSentenceBuilder() {
+      const slotSelect = document.getElementById(`builder-slot-select`);
+      if (!slotSelect) return;
+      slotSelect.innerHTML = BUILDER_SLOTS.map(function(s, i) {
+        return `<option value="${i}">${escapeHtml(s.en)} (${escapeHtml(s.vi)})</option>`;
+      }).join(``);
+      if (slotSelect.options.length > 1) slotSelect.value = `1`;
+      updateSentenceBuilder();
+    }
+
+    function updateSentenceBuilder() {
+      const stemEl = document.getElementById(`builder-stem-select`);
+      const slotEl = document.getElementById(`builder-slot-select`);
+      const outEn = document.getElementById(`builder-en`);
+      const outVi = document.getElementById(`builder-vi`);
+      if (!stemEl || !slotEl || !outEn || !outVi) return;
+
+      const stemIdx = parseInt(stemEl.value, 10) || 0;
+      let slotIdx = parseInt(slotEl.value, 10) || 0;
+      const stem = BUILDER_STEMS[stemIdx] || BUILDER_STEMS[0];
+
+      // If current slot is incompatible with stem, pick first compatible slot
+      if (BUILDER_SLOTS[slotIdx] && BUILDER_SLOTS[slotIdx].compat.indexOf(stemIdx) === -1) {
+        const foundIdx = BUILDER_SLOTS.findIndex(function(s) { return s.compat.indexOf(stemIdx) !== -1; });
+        if (foundIdx !== -1) {
+          slotIdx = foundIdx;
+          slotEl.value = String(foundIdx);
+        }
+      }
+      const slot = BUILDER_SLOTS[slotIdx] || BUILDER_SLOTS[0];
+
+      outEn.textContent = stem.tpl.replace(`___`, slot.en);
+      outVi.textContent = stem.vi.replace(`…`, slot.vi);
+    }
+
+    function speakBuiltSentence() {
+      const outEn = document.getElementById(`builder-en`);
+      if (outEn) speakText(outEn.textContent, 0.88);
+    }
+
+    /* =========================================================================
+       9. DAILY TRACKER, EXPORT & RESET
+       ========================================================================= */
+    function toggleDailyTask(key, val) {
+      appState.dailyTasks[key] = Boolean(val);
+      playSoftChime(val ? 659.25 : 440);
+      saveState();
+    }
+
+    function toggleWeekMilestone(key, val) {
+      appState.weekMilestones[key] = Boolean(val);
+      playSoftChime(val ? 698.46 : 440);
+      saveState();
+    }
+
+    function completeDayStreak() {
+      appState.streakDays = (appState.streakDays || 0) + 1;
+      playSoftChime(783.99);
+      const msg = document.getElementById(`tracker-feedback-msg`);
+      if (msg) msg.textContent = `Tuyệt vời! Đã ghi nhận ngày thứ ${appState.streakDays}.`;
+      saveState();
+    }
+
+    function updateAllProgressUI() {
+      const ipaCount = appState.masteredIpa.length;
+      const vocabCount = appState.learnedVocab.length;
+      const dlgCount = appState.practicedDialogues.length;
+
+      const totalPct = Math.round(((ipaCount / 44) + (vocabCount / 200) + (dlgCount / 30)) / 3 * 100);
+
+      const setTxt = function(id, txt) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+
+      setTxt(`hero-saved-pct`, `${totalPct}%`);
+      setTxt(`hero-saved-detail`, `${vocabCount}/200 từ · ${dlgCount}/30 câu`);
+      setTxt(`vocab-progress-count`, `${vocabCount} / 200`);
+      setTxt(`vocab-progress-pct`, `${Math.round((vocabCount / 200) * 100)}%`);
+      setTxt(`daily-streak-badge`, `Chuỗi ngày: ${appState.streakDays || 0} ngày`);
+
+      const bar = document.getElementById(`vocab-progress-bar`);
+      if (bar) bar.style.width = `${Math.round((vocabCount / 200) * 100)}%`;
+
+      const ipaBadge = document.getElementById(`ipa-progress-badge`);
+      if (ipaBadge) {
+        ipaBadge.innerHTML = `<i data-lucide="check-circle-2" aria-hidden="true"></i> Đã luyện: ${ipaCount} / 44 âm`;
+      }
+      const dlgBadge = document.getElementById(`dialogue-progress-badge`);
+      if (dlgBadge) {
+        dlgBadge.innerHTML = `<i data-lucide="sparkles" aria-hidden="true"></i> Đã thực hành: ${dlgCount} / 30 mẫu câu`;
+      }
+
+      // Sync checkboxes
+      const syncChk = function(id, checked) {
+        const el = document.getElementById(id);
+        if (el) el.checked = Boolean(checked);
+      };
+      syncChk(`chk-morning-ipa`, appState.dailyTasks.morningIpa);
+      syncChk(`chk-evening-family`, appState.dailyTasks.eveningFamily);
+      syncChk(`chk-night-stem`, appState.dailyTasks.nightStem);
+      syncChk(`chk-w1`, appState.weekMilestones.w1);
+      syncChk(`chk-w2`, appState.weekMilestones.w2);
+      syncChk(`chk-w3`, appState.weekMilestones.w3);
+      syncChk(`chk-w4`, appState.weekMilestones.w4);
+
+      refreshIcons();
+    }
+
+    function exportProgressReport() {
+      const lines = [
+        `BAO CAO TIEN DO HOC TIENG ANH — THAY VU NGO (47 TUOI)`,
+        `Dong hanh cung be Ngo Bao An & Dinh huong STEM / KHKT THPT`,
+        `----------------------------------------------------------`,
+        `Thang dang chon trong lo trinh: Thang ${appState.selectedMonth}`,
+        `Chuoi ngay thuc hanh 30 phut: ${appState.streakDays} ngay`,
+        `Am IPA da luyen: ${appState.masteredIpa.length} / 44`,
+        `Tu vung Giai doan 1 da thuoc: ${appState.learnedVocab.length} / 200`,
+        `Mau cau gia dinh voi be Bao An: ${appState.practicedDialogues.length} / 30`,
+        `----------------------------------------------------------`,
+        `Moc 4 tuan ban an cung Bao An:`,
+        `- Tuan 1 (Ra ban khi nghe Breakfast is ready): ${appState.weekMilestones.w1 ? `Dat` : `Chua dat`}`,
+        `- Tuan 2 (Dap Yes/No): ${appState.weekMilestones.w2 ? `Dat` : `Chua dat`}`,
+        `- Tuan 3 (Dap Bread, please): ${appState.weekMilestones.w3 ? `Dat` : `Chua dat`}`,
+        `- Tuan 4 (Tu noi Time to eat): ${appState.weekMilestones.w4 ? `Dat` : `Chua dat`}`
+      ];
+      const reportText = lines.join(`\n`);
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+          window.notebookAppApi.triggerFileDownload({
+            content: reportText,
+            contentType: `text/plain`,
+            encoding: `UTF-8`,
+            filename: `tien-do-tieng-anh-thay-vu-ngo.txt`
+          });
+          return;
+        }
+      } catch (e) {
+        // Fallback below
+      }
+      const blob = new Blob([reportText], { type: `text/plain;charset=utf-8` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = `tien-do-tieng-anh-thay-vu-ngo.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-circle" aria-hidden="true"></i> Nhấn lần nữa để xác nhận xóa`;
+        refreshIcons();
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> Đặt lại tiến độ`;
+            refreshIcons();
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> Đặt lại tiến độ`;
+      appState = {
+        selectedMonth: 1,
+        selectedIpaId: `th_unvoiced`,
+        masteredIpa: [],
+        learnedVocab: [],
+        practicedDialogues: [],
+        dailyTasks: { morningIpa: false, eveningFamily: false, nightStem: false },
+        weekMilestones: { w1: false, w2: false, w3: false, w4: false },
+        streakDays: 0
+      };
+      const msg = document.getElementById(`tracker-feedback-msg`);
+      if (msg) msg.textContent = `Đã đặt lại toàn bộ tiến độ.`;
+      renderHeroMonthButtons();
+      renderRoadmapCards();
+      renderIpaGrid();
+      renderVocabGrid();
+      renderFlashcard();
+      renderDialogues();
+      saveState();
+    }
+
+    /* =========================================================================
+       10. SCROLL REVEAL & APP INIT
+       ========================================================================= */
+    function initScrollReveal() {
+      const items = document.querySelectorAll(`.reveal-item`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach(function(el) { el.classList.add(`revealed`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`revealed`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      items.forEach(function(el) { obs.observe(el); });
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              selectedMonth: saved.selectedMonth || 1,
+              selectedIpaId: saved.selectedIpaId || `th_unvoiced`,
+              masteredIpa: Array.isArray(saved.masteredIpa) ? saved.masteredIpa : [],
+              learnedVocab: Array.isArray(saved.learnedVocab) ? saved.learnedVocab : [],
+              practicedDialogues: Array.isArray(saved.practicedDialogues) ? saved.practicedDialogues : [],
+              dailyTasks: saved.dailyTasks || { morningIpa: false, eveningFamily: false, nightStem: false },
+              weekMilestones: saved.weekMilestones || { w1: false, w2: false, w3: false, w4: false },
+              streakDays: typeof saved.streakDays === `number` ? saved.streakDays : 0
+            };
+          }
+        }
+      } catch (err) {
+        // Fallback to default state
+      }
+
+      renderHeroMonthButtons();
+      renderRoadmapCards();
+      initRoadmapChart();
+      renderIpaGrid();
+      renderVocabGrid();
+      renderFlashcard();
+      renderDialogues();
+      initSentenceBuilder();
+      updateAllProgressUI();
+      initHero3D();
+      initScrollReveal();
+      refreshIcons();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        // Ignore outside host
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
